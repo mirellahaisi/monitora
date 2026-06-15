@@ -26,7 +26,7 @@ class CursorFake:
             {"nome": "Aluno Teste"},
             {"nome": "Matemática"},
             {"nome": "Turma A", "periodo": "Manhã"},
-            {"total": 10, "presencas": 8, "faltas": 2},
+            {"total": 7, "presencas": 6, "faltas": 1},
         ]
 
         if self.exec_count <= len(respostas):
@@ -94,4 +94,11 @@ def test_dados_completos(monkeypatch):
         "&turma_id=1"
     )
 
+    dados = resposta.get_json()
+
     assert resposta.status_code == 200
+    assert dados["total"] == 7
+    assert dados["presencas"] == 6
+    assert dados["faltas"] == 1
+    assert dados["presenca_raw"] == 85.7
+    assert dados["presenca"] == "85.7%"

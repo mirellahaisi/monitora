@@ -271,7 +271,7 @@ export default function Sidebar({ activePage = "" }) {
           {"Frequência"}
         </SidebarLink>
 
-        {(professor || coordinator) && (
+        {(coordinator || professor) && (
           <SidebarLink activePage={activePage} page="desempenho" href="/desempenho" icon={<IconPulse />}>
             {"Desempenho"}
           </SidebarLink>

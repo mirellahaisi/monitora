@@ -117,7 +117,11 @@ def test_listar_turmas_como_coordenador(monkeypatch):
         headers={"Authorization": "Bearer token"}
     )
 
+    sql, _ = cursor.executed[0]
+
     assert resposta.status_code == 200
+    assert "INNER JOIN curso c" in sql
+    assert "c.ativo = 1" in sql
     assert resposta.get_json()["turmas"][0]["nome"] == "SI 2026.1 - Manhã"
 
 
@@ -152,7 +156,11 @@ def test_listar_turmas_como_professor(monkeypatch):
         headers={"Authorization": "Bearer token"}
     )
 
+    sql, _ = cursor.executed[0]
+
     assert resposta.status_code == 200
+    assert "INNER JOIN curso c" in sql
+    assert "c.ativo = 1" in sql
     assert "turmas" in resposta.get_json()
 
 

@@ -846,7 +846,6 @@
         turmaId      = selectTurmaCoordenador.value || null;
         papelDestino = "todos";
         if (!turmaId)   { Swal.fire(t("Atenção"),t("Selecione a turma."),"warning"); return null; }
-        if (!materiaId) { Swal.fire(t("Atenção"),t("Selecione a matéria."),"warning"); return null; }
       } else if (dest === "professor") {
         usuarioDestinoId = selectProfessorCoordenador.value || null;
         papelDestino     = "professor";
@@ -902,7 +901,7 @@
       });
       const d = await r.json();
       if (!r.ok) { Swal.fire(t("Erro"), d.message || t("Erro ao enviar."), "error"); return; }
-      Swal.fire(t("Enviado!"), d.message, "success");
+      Swal.fire(t("Enviado!"), t("Mensagem enviada com sucesso."), "success");
       // Limpar form
       inputTitulo.value = ""; textMensagem.value = ""; selectDestino.value = "";
       selectDestino.dispatchEvent(new Event("change", { bubbles: true }));
