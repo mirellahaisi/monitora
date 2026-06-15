@@ -1,11 +1,16 @@
 from flask import Blueprint, jsonify, render_template, request
-from datetime import datetime, timedelta
+from datetime import date, datetime, time, timedelta, timezone
+from zoneinfo import ZoneInfo
 import mysql.connector
 
 from .conexao import criar_conexao
 from .login import token_obrigatorio, papel_obrigatorio
 
 calendario_bp = Blueprint("calendario", __name__)
+try:
+    FUSO_APP = ZoneInfo("America/Sao_Paulo")
+except Exception:
+    FUSO_APP = timezone(timedelta(hours=-3))
 
 
 # ── Tela ──────────────────────────────────────────────────────────────────────
@@ -66,21 +71,94 @@ def _normalizar_visibilidade(valor):
     return visibilidade
 
 
+def _parse_datetime_barras(texto):
+    formatos = (
+        "%d/%m/%Y %H:%M",
+        "%d/%m/%Y %H:%M:%S",
+        "%d/%m/%Y, %H:%M",
+        "%d/%m/%Y",
+        "%m/%d/%Y %H:%M",
+        "%m/%d/%Y %H:%M:%S",
+        "%m/%d/%Y, %H:%M",
+        "%m/%d/%Y",
+    )
+
+    candidatos = []
+    for formato in formatos:
+        try:
+            data = datetime.strptime(texto, formato).replace(second=0, microsecond=0)
+        except ValueError:
+            continue
+        if data not in candidatos:
+            candidatos.append(data)
+
+    if not candidatos:
+        return None
+
+    futuros = [data for data in candidatos if data >= _agora_no_minuto()]
+    if len(futuros) == 1:
+        return futuros[0]
+
+    return candidatos[0]
+
+
 def _parse_datetime_local(valor):
     if valor in (None, ""):
         return None
 
     if isinstance(valor, datetime):
-        return valor.replace(second=0, microsecond=0)
+        data = valor
+        if data.tzinfo is not None:
+            data = data.astimezone(FUSO_APP).replace(tzinfo=None)
+        return data.replace(second=0, microsecond=0)
 
+    if isinstance(valor, date):
+        return datetime.combine(valor, time.min)
+
+    texto = str(valor).strip()
     try:
-        return datetime.fromisoformat(str(valor).strip()).replace(second=0, microsecond=0)
+        data = datetime.fromisoformat(texto.replace("Z", "+00:00"))
+        if data.tzinfo is not None:
+            data = data.astimezone(FUSO_APP).replace(tzinfo=None)
+        return data.replace(second=0, microsecond=0)
     except (TypeError, ValueError):
-        return None
+        pass
+
+    for formato in (
+        "%Y/%m/%d %H:%M",
+        "%Y/%m/%d %H:%M:%S",
+        "%Y/%m/%d",
+    ):
+        try:
+            return datetime.strptime(texto, formato).replace(second=0, microsecond=0)
+        except ValueError:
+            continue
+
+    data_barras = _parse_datetime_barras(texto)
+    if data_barras:
+        return data_barras
+
+    return None
+
+
+def _filtro_data_eventos(inicio_arg=None, fim_arg=None, mes=None, ano=None):
+    inicio = _parse_datetime_local(inicio_arg)
+    fim = _parse_datetime_local(fim_arg)
+
+    if inicio and fim and fim > inicio:
+        return (
+            "AND ec.data_inicio < %s AND COALESCE(ec.data_fim, ec.data_inicio) >= %s",
+            [fim, inicio]
+        )
+
+    if mes and ano:
+        return "AND MONTH(ec.data_inicio) = %s AND YEAR(ec.data_inicio) = %s", [mes, ano]
+
+    return "", []
 
 
 def _agora_no_minuto():
-    return datetime.now().replace(second=0, microsecond=0)
+    return datetime.now(FUSO_APP).replace(tzinfo=None, second=0, microsecond=0)
 
 
 def _data_comparacao(valor):
@@ -157,7 +235,8 @@ def _validar_dados_evento(titulo, data_inicio, data_fim):
 #     • Eventos de coordenador/admin com visibilidade 'todos' ou 'professores'
 #
 #   Coordenador / Admin
-#     • Todos os eventos ativos
+#     • Eventos não pessoais ativos
+#     • Eventos pessoais criados pelo próprio coordenador/admin
 
 @calendario_bp.get("/api/calendario")
 @token_obrigatorio
@@ -165,12 +244,12 @@ def listar_eventos(usuario):
     mes   = request.args.get("mes",  type=int)
     ano   = request.args.get("ano",  type=int)
     papel = str(usuario.get("papel", "")).lower()
-
-    filtro_data = ""
-    params_data = []
-    if mes and ano:
-        filtro_data = "AND MONTH(ec.data_inicio) = %s AND YEAR(ec.data_inicio) = %s"
-        params_data = [mes, ano]
+    filtro_data, params_data = _filtro_data_eventos(
+        request.args.get("inicio"),
+        request.args.get("fim"),
+        mes,
+        ano
+    )
 
     conexao = cursor = None
     try:
@@ -187,6 +266,7 @@ def listar_eventos(usuario):
                     ec.fk_criador_id,   u.nome  AS criador_nome,
                     p.descricao         AS criador_papel,
                     ec.fk_turma_id,     t.nome  AS turma_nome,
+                    t.periodo           AS turma_periodo,
                     ec.fk_materia_id,   m.nome  AS materia_nome
                 FROM evento_calendario ec
                 INNER JOIN usuario u ON u.id = ec.fk_criador_id
@@ -194,7 +274,7 @@ def listar_eventos(usuario):
                 LEFT  JOIN turma   t ON t.id  = ec.fk_turma_id
                 LEFT  JOIN materia m ON m.id  = ec.fk_materia_id
                 WHERE ec.ativo = 1
-                  AND ec.fk_criador_id = %s
+                  AND (ec.pessoal = FALSE OR ec.fk_criador_id = %s)
                 {filtro_data}
                 ORDER BY ec.data_inicio
             """, [usuario["id"]] + params_data)
@@ -209,12 +289,16 @@ def listar_eventos(usuario):
                     ec.fk_criador_id,   u.nome  AS criador_nome,
                     p.descricao         AS criador_papel,
                     ec.fk_turma_id,     t.nome  AS turma_nome,
+                    t.periodo           AS turma_periodo,
                     ec.fk_materia_id,   m.nome  AS materia_nome
                 FROM evento_calendario ec
                 INNER JOIN usuario u ON u.id = ec.fk_criador_id
                 INNER JOIN papel   p ON p.id = u.fk_papel_id
                 LEFT  JOIN turma   t ON t.id  = ec.fk_turma_id
                 LEFT  JOIN materia m ON m.id  = ec.fk_materia_id
+                LEFT  JOIN professor_turma_materia ptm_vis
+                        ON ptm_vis.fk_turma_id = ec.fk_turma_id
+                       AND ptm_vis.fk_usuario_id = %s
                 WHERE ec.ativo = 1
                   AND (
                       ec.fk_criador_id = %s
@@ -223,11 +307,15 @@ def listar_eventos(usuario):
                           ec.pessoal = FALSE
                           AND LOWER(p.descricao) IN ('admin','adm','coordenador')
                           AND ec.visibilidade IN ('todos','professores')
+                          AND (
+                              ec.fk_turma_id IS NULL
+                              OR ptm_vis.fk_usuario_id IS NOT NULL
+                          )
                       )
                   )
                 {filtro_data}
                 ORDER BY ec.data_inicio
-            """, [usuario["id"]] + params_data)
+            """, [usuario["id"], usuario["id"]] + params_data)
 
         # ── Aluno ─────────────────────────────────────────────────────────
         else:
@@ -239,6 +327,7 @@ def listar_eventos(usuario):
                     ec.fk_criador_id,   u.nome  AS criador_nome,
                     p.descricao         AS criador_papel,
                     ec.fk_turma_id,     t.nome  AS turma_nome,
+                    t.periodo           AS turma_periodo,
                     ec.fk_materia_id,   m.nome  AS materia_nome
                 FROM evento_calendario ec
                 INNER JOIN usuario u ON u.id = ec.fk_criador_id

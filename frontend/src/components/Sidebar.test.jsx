@@ -40,6 +40,7 @@ describe("Sidebar", () => {
     render(<Sidebar />);
 
     expect(screen.getByText("Presença")).toBeInTheDocument();
+    expect(screen.getByText("Desempenho")).toBeInTheDocument();
     expect(screen.getByText("Turmas")).toBeInTheDocument();
   });
 

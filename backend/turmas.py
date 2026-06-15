@@ -187,6 +187,9 @@ def listar_turmas(usuario):
             cursor.execute("""
                 SELECT
                     t.id,
+                    t.fk_curso_id,
+                    c.nome AS curso_nome,
+                    c.codigo_prefixo AS curso_codigo_prefixo,
                     t.nome,
                     t.codigo,
                     t.periodo,
@@ -198,6 +201,7 @@ def listar_turmas(usuario):
                     GROUP_CONCAT(DISTINCT m.nome ORDER BY m.nome SEPARATOR ', ') AS materias,
                     ROUND(AVG(n.valor), 2) AS media_geral
                 FROM turma t
+                INNER JOIN curso c ON c.id = t.fk_curso_id AND c.ativo = 1
                 INNER JOIN professor_turma_materia ptm ON ptm.fk_turma_id = t.id
                 INNER JOIN materias_turma mt
                     ON mt.fk_turma_id = t.id
@@ -206,13 +210,16 @@ def listar_turmas(usuario):
                 LEFT JOIN materia m ON m.id = mt.fk_materia_id AND m.ativo = 1
                 LEFT JOIN nota n ON n.fk_usuario_id = ut.fk_usuario_id
                 WHERE ptm.fk_usuario_id = %s AND t.ativo = 1
-                GROUP BY t.id, t.nome, t.codigo, t.periodo, t.turno, t.ano, t.semestre, t.capacidade
+                GROUP BY t.id, t.fk_curso_id, c.nome, c.codigo_prefixo, t.nome, t.codigo, t.periodo, t.turno, t.ano, t.semestre, t.capacidade
                 ORDER BY t.periodo, t.nome
             """, (usuario["id"],))
         else:
             cursor.execute("""
                 SELECT
                     t.id,
+                    t.fk_curso_id,
+                    c.nome AS curso_nome,
+                    c.codigo_prefixo AS curso_codigo_prefixo,
                     t.nome,
                     t.codigo,
                     t.periodo,
@@ -224,12 +231,13 @@ def listar_turmas(usuario):
                     GROUP_CONCAT(DISTINCT m.nome ORDER BY m.nome SEPARATOR ', ') AS materias,
                     ROUND(AVG(n.valor), 2) AS media_geral
                 FROM turma t
+                INNER JOIN curso c ON c.id = t.fk_curso_id AND c.ativo = 1
                 LEFT JOIN materias_turma mt ON mt.fk_turma_id = t.id
                 LEFT JOIN usuario_turma ut ON ut.fk_turma_id = t.id
                 LEFT JOIN materia m ON m.id = mt.fk_materia_id AND m.ativo = 1
                 LEFT JOIN nota n ON n.fk_usuario_id = ut.fk_usuario_id
                 WHERE t.ativo = 1
-                GROUP BY t.id, t.nome, t.codigo, t.periodo, t.turno, t.ano, t.semestre, t.capacidade
+                GROUP BY t.id, t.fk_curso_id, c.nome, c.codigo_prefixo, t.nome, t.codigo, t.periodo, t.turno, t.ano, t.semestre, t.capacidade
                 ORDER BY t.periodo, t.nome
             """)
 

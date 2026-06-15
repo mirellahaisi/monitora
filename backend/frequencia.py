@@ -2,6 +2,7 @@ from flask import Blueprint, render_template, request, Response, jsonify
 
 from .conexao import criar_conexao
 from .gerador_token import validar_token
+from .percentuais import calcular_percentual, formatar_percentual
 
 frequencia_bp = Blueprint("frequencia", __name__)
 
@@ -219,8 +220,8 @@ def api_dados_frequencia():
     presencas = freq["presencas"] if freq else 0
     faltas   = freq["faltas"]   if freq else 0
 
-    # Cálculo: começa em 100%, cada falta desconta 2%
-    pct_raw = max(0, 100 - (faltas * 2))
+    # Calculo baseado no total de aulas registradas.
+    pct_raw = calcular_percentual(presencas, total)
 
     turma_label  = f"{turma_row['nome']} — {turma_row['periodo']}º Período" if turma_row else "—"
     materia_label = materia_row["nome"] if materia_row else "—"
@@ -233,7 +234,7 @@ def api_dados_frequencia():
         "total":        total,
         "presencas":    presencas,
         "faltas":       faltas,
-        "presenca":     f"{pct_raw}%",
+        "presenca":     f"{formatar_percentual(pct_raw)}%",
         "presenca_raw": pct_raw,
     })
 
@@ -302,7 +303,7 @@ def api_dados_proprios():
         total     = freq["total"]     if freq else 0
         presencas = freq["presencas"] if freq else 0
         faltas    = freq["faltas"]    if freq else 0
-        pct_raw   = max(0, 100 - (faltas * 2))
+        pct_raw   = calcular_percentual(presencas, total)
 
         resultado.append({
             "materia_id":   row["materia_id"],
@@ -312,7 +313,7 @@ def api_dados_proprios():
             "total":        total,
             "presencas":    presencas,
             "faltas":       faltas,
-            "presenca":     f"{pct_raw}%",
+            "presenca":     f"{formatar_percentual(pct_raw)}%",
             "presenca_raw": pct_raw,
         })
 
@@ -386,8 +387,8 @@ def api_resumo_aluno():
             presencas_geral += freq["presencas"]
             faltas_geral    += freq["faltas"]
 
-        # Mesmo cálculo da tela de frequência: começa em 100%, cada falta desconta 2%
-        percentual = round(max(0, 100 - (faltas_geral * 2)), 1)
+        # Mesmo calculo da tela de frequencia: presencas / total de aulas.
+        percentual = calcular_percentual(presencas_geral, total_geral)
 
         return jsonify({
             "percentual": percentual,
@@ -466,8 +467,8 @@ def api_alertas_professor():
             for a in alunos:
                 if a["total"] == 0:
                     continue
-                # Mesmo cálculo da tela de frequência: 100% - (faltas * 2%)
-                pct = round(max(0, 100 - (a["faltas"] * 2)), 1)
+                # Mesmo calculo da tela de frequencia: presencas / total de aulas.
+                pct = calcular_percentual(a["presencas"], a["total"])
                 if pct < 75:
                     alertas.append({
                         "nome":      a["nome"],
@@ -540,8 +541,8 @@ def api_alertas_coordenador():
         rows = cursor.fetchall()
         alertas = []
         for r in rows:
-            # Mesmo cálculo da tela de frequência: 100% - (faltas * 2%)
-            pct = round(max(0, 100 - (r["faltas"] * 2)), 1)
+            # Mesmo calculo da tela de frequencia: presencas / total de aulas.
+            pct = calcular_percentual(r["presencas"], r["total"])
             if pct < 75:
                 alertas.append({
                     "mensagem": f"{r['nome']} — {r['materia_nome']} ({r['turma_nome']}): {pct}%",
@@ -566,7 +567,7 @@ def api_alertas_coordenador():
 def api_resumo_coordenador():
     """
     Retorna a frequência média geral de TODOS os alunos em todas as matérias.
-    Usa o mesmo cálculo da tela de frequência: 100% - (faltas * 2%).
+    Usa o mesmo calculo da tela de frequencia: presencas / total de aulas.
     Usado no donut do dashboard do coordenador.
     """
     from .gerador_token import validar_token
@@ -589,6 +590,7 @@ def api_resumo_coordenador():
             SELECT
                 f.fk_usuario_id,
                 f.fk_materia_id,
+                COALESCE(SUM(f.presente = 1), 0) AS presencas,
                 COALESCE(SUM(f.presente = 0), 0) AS faltas,
                 COUNT(f.id)                       AS total
             FROM frequencia f
@@ -603,18 +605,17 @@ def api_resumo_coordenador():
 
         if not pares:
             return jsonify({
-                "percentual": 100.0,
+                "percentual": 0,
                 "total_aulas": 0,
                 "total_faltas": 0,
                 "total_pares": 0,
             })
 
-        # Média das frequências individuais (igual à fórmula da tela)
-        soma_pct = sum(max(0, 100 - (row["faltas"] * 2)) for row in pares)
-        percentual = round(soma_pct / len(pares), 1)
-
+        # Percentual geral baseado no total de presencas e aulas registradas.
         total_aulas  = sum(row["total"]  for row in pares)
+        total_presencas = sum(row["presencas"] for row in pares)
         total_faltas = sum(row["faltas"] for row in pares)
+        percentual = calcular_percentual(total_presencas, total_aulas)
 
         return jsonify({
             "percentual":   percentual,
@@ -662,8 +663,8 @@ def relatorio_frequencia():
     total     = freq["total"]
     presencas = freq["presencas"]
     faltas    = freq["faltas"]
-    pct_raw   = max(0, 100 - (faltas * 2))
-    percentual = f"{pct_raw}%"
+    pct_raw   = calcular_percentual(presencas, total)
+    percentual = f"{formatar_percentual(pct_raw)}%"
 
     turma_label  = f"{turma['nome']} ({turma['periodo']}º Período)" if turma else "—"
     materia_label = materia["nome"] if materia else "—"

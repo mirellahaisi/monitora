@@ -316,7 +316,64 @@
 
     /* Modal de Gestão — mais largo para comportar as seções lado a lado */
     .modal-gestao-wide {
-      width: 820px; max-width: calc(100vw - 40px);
+      width: 900px; max-width: calc(100vw - 40px);
+      border-radius: 16px;
+    }
+
+    .modal-gestao-wide .modal-header {
+      padding: 22px 34px 18px;
+    }
+
+    .modal-gestao-wide .modal-body {
+      padding: 24px 34px 30px;
+    }
+
+    .gestao-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+
+    .btn-gestao-edit,
+    .btn-gestao-danger {
+      height: 34px;
+      padding: 0 14px;
+      border-radius: 9px;
+      font: inherit;
+      font-size: 0.8rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      transition: background 0.18s, color 0.18s, border-color 0.18s, transform 0.14s;
+    }
+
+    .btn-gestao-edit {
+      border: 1.5px solid rgba(76,190,190,0.35);
+      background: rgba(76,190,190,0.08);
+      color: var(--accent);
+    }
+
+    .btn-gestao-edit:hover {
+      background: var(--accent);
+      color: white;
+      transform: translateY(-1px);
+    }
+
+    .btn-gestao-danger {
+      border: 1.5px solid rgba(231,76,60,0.3);
+      background: rgba(231,76,60,0.08);
+      color: #e74c3c;
+    }
+
+    .btn-gestao-danger:hover {
+      background: #e74c3c;
+      color: white;
+      transform: translateY(-1px);
     }
 
     /* Seções lado a lado no modal de gestão */
@@ -517,6 +574,9 @@
       transition: opacity 0.2s, transform 0.15s;
       display: flex; align-items: center; gap: 6px;
     }
+    .gestao-panel-body > .btn-gestao-add {
+      align-self: flex-start;
+    }
     .btn-gestao-add:hover { opacity: 0.9; transform: translateY(-1px); }
     .btn-gestao-add:disabled { opacity: 0.4; cursor: not-allowed; transform: none; }
 
@@ -562,12 +622,12 @@
     }
     .gestao-materia-prof-row select:focus { border-color: var(--accent); }
     .btn-prof-add {
-      height: 36px; padding: 0 12px; border: none;
-      border-radius: 8px; background: var(--teal); color: white;
+      height: 36px; padding: 0 12px; border: 1px solid rgba(125,232,208,0.2);
+      border-radius: 8px; background: #287d83; color: white;
       font: inherit; font-size: 0.8rem; font-weight: 700; cursor: pointer;
-      white-space: nowrap; transition: opacity 0.2s;
+      white-space: nowrap; transition: background 0.18s, transform 0.15s;
     }
-    .btn-prof-add:hover { opacity: 0.85; }
+    .btn-prof-add:hover { background: #1f686e; transform: translateY(-1px); }
     .gestao-prof-lista { display: flex; flex-direction: column; gap: 5px; }
     .gestao-prof-item {
       display: flex; align-items: center; justify-content: space-between;
@@ -576,13 +636,183 @@
     }
     .gestao-vazio { font-size: 0.82rem; color: var(--muted); padding: 4px 0; }
 
+    .gestao-search-select {
+      position: relative;
+    }
+
+    .gestao-search-input {
+      width: 100%;
+      height: 40px;
+      padding: 0 12px;
+      border: 1.5px solid rgba(147,215,223,0.4);
+      border-radius: 10px;
+      font: inherit;
+      font-size: 0.86rem;
+      color: var(--mid);
+      background: var(--white);
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .gestao-search-input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(76,190,190,0.1);
+    }
+
+    .gestao-search-dropdown {
+      display: none;
+      position: absolute;
+      top: calc(100% + 5px);
+      left: 0;
+      right: 0;
+      z-index: 200;
+      max-height: 220px;
+      overflow-y: auto;
+      padding: 5px;
+      border: 1.5px solid rgba(147,215,223,0.25);
+      border-radius: 12px;
+      background: var(--white);
+      box-shadow: 0 12px 30px rgba(23,60,74,0.16);
+    }
+
+    .gestao-search-option {
+      padding: 9px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.86rem;
+      color: var(--text);
+      transition: background 0.14s, color 0.14s;
+    }
+
+    .gestao-search-option:hover {
+      background: rgba(147,215,223,0.12);
+      color: var(--mid);
+    }
+
+    .turma-swal-popup {
+      width: min(520px, calc(100vw - 32px)) !important;
+      padding: 30px 34px !important;
+      border-radius: 16px !important;
+      border: 1.5px solid rgba(147,215,223,0.22) !important;
+      background: var(--white) !important;
+      color: var(--text) !important;
+      box-shadow: 0 24px 70px rgba(23,60,74,0.24) !important;
+    }
+
+    .turma-swal-title {
+      font-family: "Sora", sans-serif !important;
+      color: var(--dark) !important;
+      font-size: 1.45rem !important;
+      font-weight: 800 !important;
+      padding-top: 6px !important;
+    }
+
+    .turma-swal-html {
+      color: var(--text) !important;
+      font-size: 0.98rem !important;
+      line-height: 1.55 !important;
+    }
+
+    .turma-swal-actions {
+      gap: 10px !important;
+      margin-top: 24px !important;
+    }
+
+    .turma-swal-confirm,
+    .turma-swal-cancel {
+      min-width: 116px !important;
+      height: 42px !important;
+      border-radius: 10px !important;
+      padding: 0 18px !important;
+      font-family: "Sora", sans-serif !important;
+      font-size: 0.9rem !important;
+      font-weight: 800 !important;
+      box-shadow: none !important;
+    }
+
+    .turma-swal-confirm {
+      border: 1.5px solid transparent !important;
+      background: var(--grad) !important;
+      color: white !important;
+    }
+
+    .turma-swal-confirm-danger {
+      background: #e74c3c !important;
+    }
+
+    .turma-swal-cancel {
+      border: 1.5px solid rgba(147,215,223,0.35) !important;
+      background: var(--bg) !important;
+      color: var(--mid) !important;
+    }
+
+    body.dark .modal-gestao-wide .modal-header,
+    body.dark .gestao-panel-header {
+      background: #142235;
+      border-color: rgba(125,232,208,0.14);
+    }
+
+    body.dark .gestao-panel,
+    body.dark .gestao-materia-bloco,
+    body.dark .gestao-item {
+      background: #0f1a27;
+      border-color: rgba(125,232,208,0.14);
+    }
+
+    body.dark .gestao-panel-title,
+    body.dark .gestao-materia-nome,
+    body.dark .gestao-item-nome {
+      color: #e6f7fb;
+    }
+
+    body.dark .gestao-search-input,
+    body.dark .gestao-search-dropdown {
+      background: #102436;
+      color: #dff8fb;
+      border-color: rgba(125,232,208,0.18);
+    }
+
+    body.dark .gestao-search-option {
+      color: #cfe9ef;
+    }
+
+    body.dark .gestao-search-option:hover {
+      background: rgba(125,232,208,0.12);
+      color: #ffffff;
+    }
+
+    body.dark .turma-swal-popup {
+      background: #142235 !important;
+      color: #cfe9ef !important;
+      border-color: rgba(125,232,208,0.16) !important;
+      box-shadow: 0 28px 80px rgba(0,0,0,0.48) !important;
+    }
+
+    body.dark .turma-swal-title {
+      color: #e6f7fb !important;
+    }
+
+    body.dark .turma-swal-html {
+      color: #cfe9ef !important;
+    }
+
+    body.dark .turma-swal-cancel {
+      background: #102436 !important;
+      color: #dff8fb !important;
+      border-color: rgba(125,232,208,0.22) !important;
+    }
+
     /* ══════════════════════════════════════
        MODAL NOVA TURMA
     ══════════════════════════════════════ */
     .modal-form { display: flex; flex-direction: column; gap: 16px; }
 
-    .form-row { display: flex; gap: 14px; }
-    .form-group { display: flex; flex-direction: column; gap: 5px; flex: 1; }
+    .form-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 14px;
+    }
+    .form-group { display: flex; flex-direction: column; gap: 5px; flex: 1; min-width: 0; }
     .form-group label {
       font-size: 0.75rem; font-weight: 700; color: var(--muted);
       text-transform: uppercase; letter-spacing: 0.04em;
@@ -592,7 +822,9 @@
       height: 42px; border: 1.5px solid rgba(147,215,223,0.4);
       border-radius: 10px; background: var(--bg);
       color: var(--mid); font: inherit; font-size: 0.9rem;
+      width: 100%; min-width: 0; box-sizing: border-box;
       padding: 0 14px; outline: none;
+      text-overflow: ellipsis;
       transition: border-color 0.2s, box-shadow 0.2s;
     }
     .form-group input:focus,
@@ -947,6 +1179,7 @@
   </div>
 
   <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script src="/static/js/i18n.js"></script>
 
   <!-- ══════════════════════════════════════
        MODAL: Editar turma (coordenador)
@@ -1040,6 +1273,22 @@
   <script>
     const _t = (text) => window.MonitoraI18n?.t?.(text) ?? text;
 
+    function swalTurma(options = {}, variant = "default") {
+      const danger = variant === "danger";
+      return Swal.fire({
+        buttonsStyling: false,
+        customClass: {
+          popup: "turma-swal-popup",
+          title: "turma-swal-title",
+          htmlContainer: "turma-swal-html",
+          actions: "turma-swal-actions",
+          confirmButton: `turma-swal-confirm${danger ? " turma-swal-confirm-danger" : ""}`,
+          cancelButton: "turma-swal-cancel",
+        },
+        ...options,
+      });
+    }
+
     // ── Refs ──────────────────────────────────────────────
     const turmasGrid      = document.getElementById("turmasGrid");
     const filtroPeriodo   = document.getElementById("filtroPeriodo");
@@ -1076,6 +1325,17 @@
     // ── Auth ──────────────────────────────────────────────
     function getToken() { return localStorage.getItem("token"); }
     function localeAtual() { return window.MonitoraI18n?.getLocale?.() || "pt-BR"; }
+
+    function formatarLabelTurma(turma) {
+      if (!turma) return "";
+      const nome = turma.nome || "";
+      const periodo = turma.periodo;
+      const nomeNormalizado = String(nome).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+      if (!periodo || nomeNormalizado.includes(`${periodo}o periodo`) || nomeNormalizado.includes(`${periodo} periodo`)) {
+        return nome;
+      }
+      return `${nome} - ${periodo}o Periodo`;
+    }
 
     function limparSessao() {
       ["token","usuario","sessaoExpiracao"].forEach(k => localStorage.removeItem(k));
@@ -1188,7 +1448,7 @@
         infoDiv.innerHTML = `
           <div class="minha-turma-header">
             <div>
-              <div class="minha-turma-nome">${t.nome}</div>
+              <div class="minha-turma-nome">${formatarLabelTurma(t)}</div>
               <div class="minha-turma-meta">
                 ${t.periodo ? `<span class="turma-meta-item">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
@@ -1257,14 +1517,14 @@
         if (!cursosCache.length) await carregarCursos();
         const res = await fetch("/api/turmas", { headers: { Authorization: `Bearer ${getToken()}` } });
         const dados = await res.json();
-        if (!res.ok) { Swal.fire(_t("Erro"), dados.message || _t("Erro ao carregar turmas."), "error"); return; }
+        if (!res.ok) { swalTurma({ icon:"error", title:_t("Erro"), text:dados.message || _t("Erro ao carregar turmas.") }); return; }
         todasTurmas = dados.turmas || [];
         enriquecerTurmasComCurso();
         popularFiltroPeriodo();
         popularFiltroTurno();
         popularFiltroCurso();
         renderizarTurmas();
-      } catch { Swal.fire(_t("Erro"), _t("Falha na conexão com o servidor."), "error"); }
+      } catch { swalTurma({ icon:"error", title:_t("Erro"), text:_t("Falha na conexão com o servidor.") }); }
     }
 
     function popularFiltroPeriodo() {
@@ -1367,12 +1627,13 @@
         const turno      = t.turno      || "—";
         const codLabel   = t.codigo     ? `Cód. ${t.codigo}` : "";
         const semLabel   = t.semestre   ? ` · ${t.semestre}º sem. ${t.ano || ""}` : "";
+        const turmaLabel = formatarLabelTurma(t);
 
         return `
           <div class="turma-card" data-id="${t.id}">
             <div class="turma-card-header">
               <div>
-                <div class="turma-card-titulo">${t.nome}</div>
+                <div class="turma-card-titulo">${turmaLabel}</div>
                 <div class="turma-card-codigo">${codLabel}${semLabel}</div>
               </div>
               <span class="badge-periodo">${t.periodo ? t.periodo + "º per." : "—"}</span>
@@ -1402,8 +1663,8 @@
                 ${turno}
               </span>
               <div style="display:flex;gap:6px">
-                <button class="btn-ver-turma" data-id="${t.id}" data-nome="${t.nome}">${_t("Ver detalhes")}</button>
-                ${ehCoordenador(papelAtual) ? `<button class="btn-gerir-turma" data-id="${t.id}" data-nome="${t.nome}">
+                <button class="btn-ver-turma" data-id="${t.id}" data-nome="${turmaLabel}">${_t("Ver detalhes")}</button>
+                ${ehCoordenador(papelAtual) ? `<button class="btn-gerir-turma" data-id="${t.id}" data-nome="${turmaLabel}">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M4.93 4.93a10 10 0 0 0 0 14.14"/></svg>
                   ${_t("Gerir")}
                 </button>` : ""}
@@ -1439,7 +1700,7 @@
     async function abrirDetalhes(id, nome) {
       turmaDetalheId = id;
       const turma = todasTurmas.find(t => String(t.id) === String(id));
-      detalhesTitulo.textContent   = nome;
+      detalhesTitulo.textContent   = nome || formatarLabelTurma(turma);
       detalhesSubtitulo.textContent = turma
         ? `${turma.turno || ""} · ${turma.periodo ? turma.periodo + "º período" : ""} · ${turma.total_alunos} ${_t("aluno(s)")}`
         : "";
@@ -1456,7 +1717,8 @@
     // ── Modal Gestão (coordenador) ────────────────────────
     async function abrirGestao(id, nome) {
       turmaDetalheId = id;
-      gestaoTitulo.textContent   = `${_t("Gerir")}: ${nome}`;
+      const turma = todasTurmas.find(t => String(t.id) === String(id));
+      gestaoTitulo.textContent   = `${_t("Gerenciar turma")}: ${nome || formatarLabelTurma(turma)}`;
       gestaoSubtitulo.textContent = _t("Alunos matriculados · Matérias e professores");
       modalGestao.classList.add("show");
       await carregarModalGestao(id);
@@ -1578,25 +1840,15 @@
     // ── Busca com autocomplete ─────────────────────────────
     function buildSearchSelect(wrapId, options, placeholder) {
       return `
-        <div style="position:relative" id="${wrapId}">
+        <div class="gestao-search-select" id="${wrapId}">
           <input type="text"
-            placeholder="${placeholder}"
+            placeholder="${_t(placeholder)}"
             autocomplete="off"
-            style="width:100%;height:40px;padding:0 12px;border:1.5px solid rgba(147,215,223,0.4);
-                   border-radius:10px;font:inherit;font-size:0.86rem;color:var(--mid);
-                   background:var(--white);outline:none;transition:border-color 0.2s,box-shadow 0.2s"
             data-value=""
-            class="search-select-input"
-            onfocus="this.style.borderColor='var(--accent)';this.style.boxShadow='0 0 0 3px rgba(76,190,190,0.1)'"
-            onblur="this.style.borderColor='rgba(147,215,223,0.4)';this.style.boxShadow='none'">
-          <div class="search-select-dropdown" style="display:none;position:absolute;top:calc(100% + 4px);left:0;right:0;
-               background:var(--white);border:1.5px solid rgba(147,215,223,0.25);border-radius:12px;
-               box-shadow:0 8px 28px rgba(23,60,74,0.14);z-index:200;max-height:220px;overflow-y:auto;padding:4px">
-            ${options.map(o => `<div class="search-select-option" data-value="${o.value}" data-label="${o.label}"
-              style="padding:9px 12px;border-radius:8px;cursor:pointer;font-size:0.86rem;color:var(--text)"
-              onmouseover="this.style.background='rgba(147,215,223,0.12)'"
-              onmouseout="this.style.background=''">${o.label}</div>`).join("")}
-            ${options.length === 0 ? `<div style="padding:10px 12px;color:var(--muted);font-size:0.82rem">${_t("Nenhuma opção disponível")}</div>` : ""}
+            class="search-select-input gestao-search-input">
+          <div class="search-select-dropdown gestao-search-dropdown">
+            ${options.map(o => `<div class="search-select-option gestao-search-option" data-value="${o.value}" data-label="${o.label}">${o.label}</div>`).join("")}
+            ${options.length === 0 ? `<div class="gestao-vazio">${_t("Nenhuma opção disponível")}</div>` : ""}
           </div>
         </div>`;
     }
@@ -1616,11 +1868,11 @@
           opt.style.display = match ? "" : "none";
           if (match) visible++;
         });
-        drop.style.display = "";
+        drop.style.display = "block";
         input.dataset.value = ""; // reset on typing
       });
 
-      input.addEventListener("focus", () => { drop.style.display = ""; });
+      input.addEventListener("focus", () => { drop.style.display = "block"; });
 
       opts.forEach(opt => {
         opt.addEventListener("mousedown", e => {
@@ -1685,17 +1937,12 @@
 
       gestaoBody.innerHTML = `
         <!-- Ações da turma: Editar / Excluir -->
-        <div style="display:flex;gap:10px;margin-bottom:18px;justify-content:flex-end">
-          <button class="btn-ver-turma" id="btnEditarTurma" style="display:flex;align-items:center;gap:6px">
+        <div class="gestao-actions">
+          <button class="btn-gestao-edit" id="btnEditarTurma">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:14px;height:14px"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
             ${_t("Editar turma")}
           </button>
-          <button style="height:32px;padding:0 14px;border:1.5px solid rgba(231,76,60,0.3);border-radius:8px;
-                         background:transparent;color:#e74c3c;font:inherit;font-size:0.8rem;font-weight:700;
-                         cursor:pointer;display:flex;align-items:center;gap:6px;transition:background 0.18s,color 0.18s"
-                  id="btnExcluirTurma"
-                  onmouseover="this.style.background='#e74c3c';this.style.color='white'"
-                  onmouseout="this.style.background='transparent';this.style.color='#e74c3c'">
+          <button class="btn-gestao-danger" id="btnExcluirTurma">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:14px;height:14px"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4h6v2"/></svg>
             ${_t("Excluir turma")}
           </button>
@@ -1717,12 +1964,12 @@
               ${buildSearchSelect("selAlunoWrap",
                   alunosDisp.map(u => ({ value: u.id, label: `${u.nome}${u.email ? " — " + u.email : ""}` })),
                   "Pesquisar aluno...")}
-              <button class="btn-gestao-add" id="btnAlunoAdd" style="width:100%;justify-content:center">
+              <button class="btn-gestao-add" id="btnAlunoAdd">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="width:14px;height:14px"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
                 ${_t("Matricular aluno")}
               </button>
               <!-- Busca dentro dos matriculados -->
-              <input type="text" id="filtroAlunosMatriculados" placeholder="Filtrar matriculados..."
+              <input type="text" id="filtroAlunosMatriculados" placeholder="${_t("Filtrar matriculados...")}"
                 style="width:100%;height:36px;padding:0 12px;border:1.5px solid rgba(147,215,223,0.3);
                        border-radius:8px;font:inherit;font-size:0.83rem;color:var(--text);
                        background:var(--bg);outline:none"
@@ -1758,7 +2005,7 @@
               ${buildSearchSelect("selMateriaWrap",
                   materiasDisp.map(m => ({ value: m.id, label: `${m.nome}${m.carga_horaria ? " — " + m.carga_horaria + "h" : ""}` })),
                   "Pesquisar matéria...")}
-              <button class="btn-gestao-add" id="btnMateriaAdd" style="width:100%;justify-content:center">
+              <button class="btn-gestao-add" id="btnMateriaAdd">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="width:14px;height:14px"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
                 ${_t("Vincular matéria")}
               </button>
@@ -1794,8 +2041,7 @@
                                 profsDispM.map(p => ({ value: p.id, label: p.nome })),
                                 "Pesquisar professor...")}
                             <button class="btn-prof-add" data-materia-id="${m.id}"
-                              style="width:100%;justify-content:center;display:flex;align-items:center;
-                                     gap:5px;margin-top:6px">
+                              style="display:inline-flex;align-items:center;gap:5px;margin-top:6px">
                               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="width:13px;height:13px"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
                               ${_t("Atribuir professor")}
                             </button>
@@ -1842,24 +2088,23 @@
       // ── Excluir turma ────────────────────────────────────
       document.getElementById("btnExcluirTurma").addEventListener("click", async () => {
         const turma = todasTurmas.find(t => String(t.id) === String(turmaId));
-        const conf = await Swal.fire({
+        const conf = await swalTurma({
           icon: "warning",
           title: _t("Excluir turma?"),
-          html: `${_t("A turma")} <strong>${turma ? turma.nome : ""}</strong> ${_t("será desativada. Esta ação não pode ser desfeita.")}`,
+          html: `${_t("A turma")} <strong>${formatarLabelTurma(turma)}</strong> ${_t("será desativada. Esta ação não pode ser desfeita.")}`,
           showCancelButton: true, confirmButtonText: _t("Sim, excluir"), cancelButtonText: _t("Cancelar"),
-          confirmButtonColor: "#e74c3c"
-        });
+        }, "danger");
         if (!conf.isConfirmed) return;
         const res = await fetch(`/api/turmas/${turmaId}`, {
           method: "DELETE", headers: { Authorization: `Bearer ${getToken()}` }
         });
         if (res.ok) {
           modalGestao.classList.remove("show");
-          Swal.fire({ icon:"success", title:_t("Turma excluída!"), timer:1500, showConfirmButton:false });
+          swalTurma({ icon:"success", title:_t("Turma excluída!"), timer:1500, showConfirmButton:false });
           await carregarTurmas();
         } else {
           const d = await res.json();
-          Swal.fire(_t("Erro"), d.message || _t("Erro ao excluir turma."), "error");
+          swalTurma({ icon:"error", title:_t("Erro"), text:d.message || _t("Erro ao excluir turma.") });
         }
       });
 
@@ -1869,7 +2114,7 @@
         const wrap = document.getElementById("selAlunoWrap");
         const input = wrap?.querySelector(".search-select-input");
         const alunoId = input?.dataset?.value;
-        if (!alunoId) { Swal.fire(_t("Atenção"), _t("Pesquise e selecione um aluno da lista."), "warning"); return; }
+        if (!alunoId) { swalTurma({ icon:"warning", title:_t("Atenção"), text:_t("Pesquise e selecione um aluno da lista.") }); return; }
 
         const btn = document.getElementById("btnAlunoAdd");
         btn.disabled = true;
@@ -1880,12 +2125,12 @@
             body: JSON.stringify({ usuario_id: alunoId }),
           });
           const dados = await res.json();
-          if (!res.ok) { Swal.fire(_t("Erro"), dados.message || _t("Erro ao matricular."), "error"); return; }
-          Swal.fire({ icon:"success", title:_t("Matriculado!"), timer:1400, showConfirmButton:false });
+          if (!res.ok) { swalTurma({ icon:"error", title:_t("Erro"), text:dados.message || _t("Erro ao matricular.") }); return; }
+          swalTurma({ icon:"success", title:_t("Matriculado!"), timer:1400, showConfirmButton:false });
           todosUsuarios = [];
           await carregarModalGestao(turmaId);
           await carregarTurmas();
-        } catch { Swal.fire(_t("Erro"), _t("Falha na conexão."), "error"); }
+        } catch { swalTurma({ icon:"error", title:_t("Erro"), text:_t("Falha na conexão.") }); }
         finally { btn.disabled = false; }
       });
 
@@ -1894,7 +2139,7 @@
         const wrap = document.getElementById("selMateriaWrap");
         const input = wrap?.querySelector(".search-select-input");
         const materiaId = input?.dataset?.value;
-        if (!materiaId) { Swal.fire(_t("Atenção"), _t("Pesquise e selecione uma matéria da lista."), "warning"); return; }
+        if (!materiaId) { swalTurma({ icon:"warning", title:_t("Atenção"), text:_t("Pesquise e selecione uma matéria da lista.") }); return; }
 
         const btn = document.getElementById("btnMateriaAdd");
         btn.disabled = true;
@@ -1905,13 +2150,13 @@
             body: JSON.stringify({ materia_id: materiaId }),
           });
           const dados = await res.json();
-          if (!res.ok) { Swal.fire(_t("Erro"), dados.message || _t("Erro ao vincular."), "error"); return; }
+          if (!res.ok) { swalTurma({ icon:"error", title:_t("Erro"), text:dados.message || _t("Erro ao vincular.") }); return; }
           // Limpa o campo após vincular
           if (input) { input.value = ""; input.dataset.value = ""; }
-          Swal.fire({ icon:"success", title:_t("Matéria vinculada!"), text:_t("Atribua um professor abaixo se necessário."), timer:1800, showConfirmButton:false });
+          swalTurma({ icon:"success", title:_t("Matéria vinculada!"), text:_t("Atribua um professor abaixo se necessário."), timer:1800, showConfirmButton:false });
           await carregarModalGestao(turmaId);
           await carregarTurmas();
-        } catch { Swal.fire(_t("Erro"), _t("Falha na conexão."), "error"); }
+        } catch { swalTurma({ icon:"error", title:_t("Erro"), text:_t("Falha na conexão.") }); }
         finally { btn.disabled = false; }
       });
 
@@ -1927,7 +2172,7 @@
         const mId  = btn.dataset.materiaId;
         const wrap = document.getElementById(`selProfWrap-${mId}`);
         const profId = wrap?.querySelector(".search-select-input")?.dataset?.value;
-        if (!profId) { Swal.fire(_t("Atenção"), _t("Pesquise e selecione um professor da lista."), "warning"); return; }
+        if (!profId) { swalTurma({ icon:"warning", title:_t("Atenção"), text:_t("Pesquise e selecione um professor da lista.") }); return; }
 
         btn.disabled = true;
         try {
@@ -1937,10 +2182,10 @@
             body: JSON.stringify({ professor_id: profId }),
           });
           const dados = await res.json();
-          if (!res.ok) { Swal.fire(_t("Erro"), dados.message || _t("Erro ao atribuir."), "error"); return; }
-          Swal.fire({ icon:"success", title:_t("Professor atribuído!"), timer:1400, showConfirmButton:false });
+          if (!res.ok) { swalTurma({ icon:"error", title:_t("Erro"), text:dados.message || _t("Erro ao atribuir.") }); return; }
+          swalTurma({ icon:"success", title:_t("Professor atribuído!"), timer:1400, showConfirmButton:false });
           await carregarModalGestao(turmaId);
-        } catch { Swal.fire(_t("Erro"), _t("Falha na conexão."), "error"); }
+        } catch { swalTurma({ icon:"error", title:_t("Erro"), text:_t("Falha na conexão.") }); }
         finally { btn.disabled = false; }
       }, { signal: sig });
 
@@ -1951,18 +2196,17 @@
 
         if (acao === "remove-aluno") {
           const aId = btn.dataset.id;
-          const conf = await Swal.fire({
+          const conf = await swalTurma({
             icon:"warning", title:_t("Remover aluno?"),
             text:_t("O aluno será desmatriculado desta turma."),
             showCancelButton:true, confirmButtonText:_t("Remover"), cancelButtonText:_t("Cancelar"),
-            confirmButtonColor:"#e74c3c"
-          });
+          }, "danger");
           if (!conf.isConfirmed) return;
           const res = await fetch(`/api/turmas/${turmaId}/alunos/${aId}`, {
             method: "DELETE", headers: { Authorization: `Bearer ${getToken()}` }
           });
           if (res.ok) {
-            Swal.fire({ icon:"success", title:_t("Aluno removido!"), timer:1200, showConfirmButton:false });
+            swalTurma({ icon:"success", title:_t("Aluno removido!"), timer:1200, showConfirmButton:false });
             todosUsuarios = [];
             await carregarModalGestao(turmaId);
             await carregarTurmas();
@@ -1971,18 +2215,17 @@
 
         if (acao === "remove-materia") {
           const mId = btn.dataset.id;
-          const conf = await Swal.fire({
+          const conf = await swalTurma({
             icon:"warning", title:_t("Desvincular matéria?"),
             text:_t("A matéria será removida desta turma."),
             showCancelButton:true, confirmButtonText:_t("Remover"), cancelButtonText:_t("Cancelar"),
-            confirmButtonColor:"#e74c3c"
-          });
+          }, "danger");
           if (!conf.isConfirmed) return;
           const res = await fetch(`/api/turmas/${turmaId}/materias/${mId}`, {
             method: "DELETE", headers: { Authorization: `Bearer ${getToken()}` }
           });
           if (res.ok) {
-            Swal.fire({ icon:"success", title:_t("Matéria removida!"), timer:1200, showConfirmButton:false });
+            swalTurma({ icon:"success", title:_t("Matéria removida!"), timer:1200, showConfirmButton:false });
             await carregarModalGestao(turmaId);
             await carregarTurmas();
           }
@@ -1995,7 +2238,7 @@
             method: "DELETE", headers: { Authorization: `Bearer ${getToken()}` }
           });
           if (res.ok) {
-            Swal.fire({ icon:"success", title:_t("Professor removido!"), timer:1200, showConfirmButton:false });
+            swalTurma({ icon:"success", title:_t("Professor removido!"), timer:1200, showConfirmButton:false });
             await carregarModalGestao(turmaId);
           }
         }
@@ -2038,7 +2281,7 @@
         const turnoMatch = turnoOpts.find(o => o.toLowerCase() === turnoNorm.toLowerCase()) || "Manhã";
         document.getElementById("editInputTurno").value      = turnoMatch;
         document.getElementById("editInputCapacidade").value  = turma.capacidade || "";
-        document.getElementById("editarTurmaSubtitulo").textContent = turma.nome || "Editar dados da turma";
+        document.getElementById("editarTurmaSubtitulo").textContent = formatarLabelTurma(turma) || "Editar dados da turma";
       }
 
       gerarPreviewEditarTurma();
@@ -2103,7 +2346,7 @@
       else if (isNaN(capRaw) || +capRaw < 1 || +capRaw > 100)
         erros.push(_t("Capacidade deve ser entre 1 e 100."));
 
-      if (erros.length) { Swal.fire(_t("Atenção"), erros.join("<br>"), "warning"); return; }
+      if (erros.length) { swalTurma({ icon:"warning", title:_t("Atenção"), html:erros.join("<br>") }); return; }
 
       const payload = {
         curso_id:   Number(cursoId),
@@ -2120,18 +2363,18 @@
           body: JSON.stringify(payload),
         });
         const dados = await res.json();
-        if (!res.ok) { Swal.fire(_t("Erro"), dados.message || _t("Erro ao editar turma."), "error"); return; }
+        if (!res.ok) { swalTurma({ icon:"error", title:_t("Erro"), text:dados.message || _t("Erro ao editar turma.") }); return; }
 
         if (dados.message && dados.message.includes("Nenhuma")) {
           // Nada foi alterado: avisa mas mantém o modal aberto
-          Swal.fire({ icon:"info", title:_t("Sem alterações"), text:_t("Nenhuma informação foi modificada."), timer:2000, showConfirmButton:false });
+          swalTurma({ icon:"info", title:_t("Sem alterações"), text:_t("Nenhuma informação foi modificada."), timer:2000, showConfirmButton:false });
         } else {
           // Alteração real: fecha modal e recarrega
           document.getElementById("modalEditarTurma").classList.remove("show");
-          Swal.fire({ icon:"success", title:_t("Turma atualizada!"), html:`<strong>${dados.nome}</strong>`, timer:2000, showConfirmButton:false });
+          swalTurma({ icon:"success", title:_t("Turma atualizada!"), html:`<strong>${formatarLabelTurma({ nome: dados.nome, periodo: document.getElementById("editInputPeriodo").value })}</strong>`, timer:2000, showConfirmButton:false });
           await carregarTurmas();
         }
-      } catch { Swal.fire(_t("Erro"), _t("Falha na conexão com o servidor."), "error"); }
+      } catch { swalTurma({ icon:"error", title:_t("Erro"), text:_t("Falha na conexão com o servidor.") }); }
     });
 
     // ── Aba Gestão (mantida por compatibilidade, redireciona para o modal) ──
@@ -2316,7 +2559,7 @@
         erros.push(_t("Capacidade deve ser entre 1 e 100."));
 
       if (erros.length) {
-        Swal.fire(_t("Atenção"), erros.join("<br>"), "warning"); return;
+        swalTurma({ icon:"warning", title:_t("Atenção"), html:erros.join("<br>") }); return;
       }
 
       const letra = calcularProximaLetra(cursoId, periodo, ano, semestre, turno);
@@ -2338,13 +2581,13 @@
           body: JSON.stringify(payload),
         });
         const dados = await res.json();
-        if (!res.ok) { Swal.fire(_t("Erro"), dados.message || _t("Erro ao criar turma."), "error"); return; }
+        if (!res.ok) { swalTurma({ icon:"error", title:_t("Erro"), text:dados.message || _t("Erro ao criar turma.") }); return; }
 
         modalNovaTurma.classList.remove("show");
-        Swal.fire({
+        swalTurma({
           icon: "success",
           title: _t("Turma criada!"),
-          html: `<strong>${dados.nome}</strong><br><small style="color:#888">${dados.codigo}</small>`,
+          html: `<strong>${formatarLabelTurma({ nome: dados.nome, periodo })}</strong><br><small style="color:#888">${dados.codigo}</small>`,
         });
         // Limpa formulário
         document.getElementById("inputCurso").value     = "";
@@ -2352,7 +2595,7 @@
         document.getElementById("inputCapacidade").value = "";
         document.getElementById("previewTurma").style.display = "none";
         await carregarTurmas();
-      } catch { Swal.fire(_t("Erro"), _t("Falha na conexão com o servidor."), "error"); }
+      } catch { swalTurma({ icon:"error", title:_t("Erro"), text:_t("Falha na conexão com o servidor.") }); }
     });
 
     // ── Filtros custom ────────────────────────────────────

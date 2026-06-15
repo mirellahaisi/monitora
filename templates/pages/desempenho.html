@@ -11,7 +11,7 @@
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
 
-<body class="inicio-body">
+<body class="inicio-body desempenho-page">
 
 {% include 'components/sidebar.html' %}
 <script src="/static/react/assets/main.js"></script>
@@ -40,35 +40,71 @@
   </div>
 
   <!-- ─── Filtro: Aluno ─────────────────────────────────────── -->
-  <div class="filtro-card" id="filtro-aluno">
-    <label>Selecione o aluno:</label>
-    <select id="selectAluno" onchange="filtrarAluno(this.value)">
-      <option value="">— selecione —</option>
-      {% for a in alunos %}
-        <option value="{{ a.id }}" {% if aluno_id and aluno_id|int == a.id %}selected{% endif %}>
-          {{ a.nome }}
-        </option>
-      {% endfor %}
-    </select>
+  <div class="desemp-filtros notas-filtros" id="filtro-aluno">
+    <div class="filtro-group">
+      <label for="selectCursoAluno">Curso</label>
+      <select id="selectCursoAluno" disabled>
+        <option value="">Selecione o curso</option>
+      </select>
+    </div>
+    <div class="filtro-group">
+      <label for="selectTurmaAlunoFiltro">Turma / Periodo</label>
+      <select id="selectTurmaAlunoFiltro" disabled>
+        <option value="">Selecione a turma</option>
+      </select>
+    </div>
+    <div class="filtro-group filtro-grow">
+      <label for="selectAluno">Aluno</label>
+      <select id="selectAluno" disabled>
+        <option value="">— selecione —</option>
+        {% for a in alunos %}
+          <option value="{{ a.id }}" {% if aluno_id and aluno_id|int == a.id %}selected{% endif %}>
+            {{ a.nome }}
+          </option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="filtro-actions">
+      <button type="button" class="btn-limpar" id="btnLimparAluno">
+        <i class="ph ph-x-circle"></i> Limpar
+      </button>
+    </div>
   </div>
 
   <!-- ─── Filtro: Turma ─────────────────────────────────────── -->
-  <div class="filtro-card" id="filtro-turma" style="display:none; flex-wrap:wrap; gap:16px;">
-    <div style="display:flex;align-items:center;gap:12px;flex:1;min-width:220px;">
-      <label>Turma:</label>
-      <select id="selectTurmaRel" onchange="carregarMateriasPorTurma(this.value)" style="flex:1;">
+  <div class="desemp-filtros notas-filtros" id="filtro-turma" style="display:none;">
+    <div class="filtro-group">
+      <label for="selectCursoRel">Curso</label>
+      <select id="selectCursoRel" disabled>
+        <option value="">Selecione o curso</option>
+      </select>
+    </div>
+    <div class="filtro-group" id="grupoProfessorRel" hidden>
+      <label for="selectProfessorRel">Professor</label>
+      <select id="selectProfessorRel" disabled>
+        <option value="">Todos os professores</option>
+      </select>
+    </div>
+    <div class="filtro-group">
+      <label for="selectTurmaRel">Turma / Periodo</label>
+      <select id="selectTurmaRel" disabled>
         <option value="">— selecione —</option>
       </select>
     </div>
-    <div style="display:flex;align-items:center;gap:12px;flex:1;min-width:220px;">
-      <label>Matéria:</label>
-      <select id="selectMateriaRel" style="flex:1;">
+    <div class="filtro-group">
+      <label for="selectMateriaRel">Matéria</label>
+      <select id="selectMateriaRel" disabled>
         <option value="">— selecione a turma primeiro —</option>
       </select>
     </div>
-    <button class="btn-relatorio" style="width:auto;padding:0 24px;margin-top:0;" onclick="gerarRelatorioTurma()">
-      <i class="ph ph-file-pdf"></i> Exportar PDF
-    </button>
+    <div class="filtro-actions">
+      <button type="button" class="btn-limpar" id="btnLimparRelatorio">
+        <i class="ph ph-x-circle"></i> Limpar
+      </button>
+      <button class="btn-relatorio btn-relatorio-inline" id="btnRelatorioTurma" onclick="gerarRelatorioTurma()" disabled>
+        <i class="ph ph-file-pdf"></i> Exportar PDF
+      </button>
+    </div>
   </div>
 
   <!-- ─── Dashboard do Aluno ───────────────────────────────── -->
@@ -79,8 +115,7 @@
     <div class="card-aluno">
       <div class="aluno-avatar">{{ dados.nome[0] }}</div>
       <div class="aluno-nome">{{ dados.nome }}</div>
-      <div class="aluno-info">Matrícula: {{ dados.matricula }}</div>
-      <div class="aluno-info">Turma: {{ dados.periodo }}</div>
+      <div class="aluno-info">Turma: {{ dados.turma }}</div>
 
       <div class="aluno-stats">
         <div class="aluno-stat-row">
@@ -115,12 +150,12 @@
 
     <div class="cards-metricas">
       <div class="card-metrica">
-        <p>Participação</p>
-        <strong>{{ dados.participacao }}%</strong>
+        <p>Presença</p>
+        <strong>{{ dados.pct_frequencia }}%</strong>
       </div>
       <div class="card-metrica">
-        <p>Frequência</p>
-        <strong>{{ dados.pct_frequencia }}%</strong>
+        <p>Faltas</p>
+        <strong class="stat-red">{{ dados.pct_faltas }}%</strong>
       </div>
     </div>
 
@@ -183,7 +218,7 @@
   {% else %}
   <div class="desemp-vazio" id="painel-aluno">
     <i class="ph ph-chart-line"></i>
-    <p>Selecione um aluno para visualizar o desempenho.</p>
+    <p>Selecione curso, turma e aluno para visualizar o desempenho.</p>
   </div>
   {% endif %}
 
@@ -197,9 +232,11 @@
 
 <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="/static/js/searchable-select.js"></script>
 
 <script>
   /* ── Usuário logado ── */
+  const t = texto => window.MonitoraI18n?.t?.(texto) ?? texto;
   const nomeUsuarioTopo  = document.getElementById("nomeUsuarioTopo");
   const papelUsuario     = document.getElementById("papelUsuario");
   const avatarUsuario    = document.getElementById("avatarUsuario");
@@ -209,6 +246,7 @@
   const btnSair          = document.getElementById("btnSair");
 
   function getToken() { return localStorage.getItem("token"); }
+  function authHeader() { return { "Authorization": `Bearer ${getToken()}` }; }
 
   function limparSessao() {
     localStorage.removeItem("token");
@@ -218,6 +256,10 @@
 
   function formatarPapel(papel) {
     const p = String(papel).toLowerCase();
+    const id = Number(papel);
+    if (id === 1) return "Coordenador";
+    if (id === 2) return "Professor";
+    if (id === 3) return "Aluno";
     if (p === "admin" || p === "adm" || p === "coordenador") return "Coordenador";
     if (p === "professor") return "Professor";
     if (p === "aluno") return "Aluno";
@@ -230,22 +272,32 @@
       if (!r.ok) { limparSessao(); window.location.href = "/"; return; }
       const { usuario } = await r.json();
 
-      const papel = String(usuario.papel).toLowerCase();
-      if (papel === "aluno") { window.location.href = "/inicio"; return; }
+      const papel = String(usuario.papel || "").toLowerCase();
+      const papelId = Number(usuario.papel_id || usuario.fk_papel_id || usuario.papel);
+      const ehCoordenacao = ["coordenador", "admin", "adm"].includes(papel) || papelId === 1;
+      const ehProfessor = papel === "professor" || papelId === 2;
+      if (!ehCoordenacao && !ehProfessor) { window.location.href = "/inicio"; return; }
+      localStorage.setItem("usuario", JSON.stringify(usuario));
+      document.body.classList.toggle("desempenho-professor", ehProfessor && !ehCoordenacao);
+      if (papelId === 2 || (ehProfessor && !ehCoordenacao)) {
+        removerFiltroProfessorDesempenho();
+      } else {
+        configurarFiltroProfessorDesempenho();
+      }
 
       if (nomeUsuarioTopo) nomeUsuarioTopo.textContent = usuario.nome;
       if (papelUsuario)    papelUsuario.textContent    = formatarPapel(usuario.papel);
       if (avatarUsuario)   avatarUsuario.textContent   = usuario.nome.charAt(0).toUpperCase();
       const btnGestao = document.getElementById("btnGestaoUsuarios");
-      if (btnGestao && ["coordenador","admin","adm"].includes(papel))
+      if (btnGestao && ehCoordenacao)
         btnGestao.style.display = "block";
     } catch { limparSessao(); window.location.href = "/"; }
   }
 
   async function sair() {
     const c = await Swal.fire({
-      icon: "question", title: "Deseja sair?", text: "Sua sessão será encerrada.",
-      showCancelButton: true, confirmButtonText: "Sim, sair", cancelButtonText: "Cancelar"
+      icon: "question", title: t("Deseja sair?"), text: t("Sua sessão será encerrada."),
+      showCancelButton: true, confirmButtonText: t("Sim, sair"), cancelButtonText: t("Cancelar")
     });
     if (!c.isConfirmed) return;
     limparSessao();
@@ -256,56 +308,321 @@
   if (btnEditarPerfil)  btnEditarPerfil.addEventListener("click",  () => window.location.href = "/perfil");
   if (btnSair)          btnSair.addEventListener("click", sair);
 
-  carregarUsuarioLogado();
+  carregarUsuarioLogado().finally(inicializarFiltrosDesempenho);
 
   /* ── Abas ── */
   function mudarAba(aba) {
     document.getElementById("tabAluno").classList.toggle("active", aba === "aluno");
     document.getElementById("tabTurma").classList.toggle("active", aba === "turma");
-    document.getElementById("filtro-aluno").style.display = aba === "aluno" ? "flex" : "none";
-    document.getElementById("filtro-turma").style.display = aba === "turma" ? "flex" : "none";
+    document.getElementById("filtro-aluno").style.display = aba === "aluno" ? "grid" : "none";
+    document.getElementById("filtro-turma").style.display = aba === "turma" ? "grid" : "none";
     const painelAluno = document.getElementById("painel-aluno");
     if (painelAluno) painelAluno.style.display = aba === "aluno" ? "" : "none";
   }
 
   /* ── Aluno ── */
-  function filtrarAluno(id) {
-    if (id) window.location.href = `/desempenho?aluno=${id}`;
+  const alunoSelecionadoInicial = "{{ aluno_id or '' }}";
+
+  function usuarioDesempenhoCache() {
+    try {
+      const token = getToken();
+      if (token && token.split(".")[1]) {
+        const part = token.split(".")[1].replace(/-/g, "+").replace(/_/g, "/");
+        const pad = "=".repeat((4 - part.length % 4) % 4);
+        return JSON.parse(atob(part + pad));
+      }
+    } catch (_) {}
+    try { return JSON.parse(localStorage.getItem("usuario") || "null"); } catch (_) { return null; }
   }
 
-  /* ── Turma: carrega selects ── */
-  async function carregarTurmas() {
-    const sel = document.getElementById("selectTurmaRel");
+  function isCoordenacaoDesempenho() {
+    const usuario = usuarioDesempenhoCache() || {};
+    const papel = String(usuario.papel || "").toLowerCase();
+    const papelId = Number(usuario.papel_id || usuario.fk_papel_id || usuario.papel);
+    return ["coordenador", "admin", "adm"].includes(papel) || papelId === 1;
+  }
+
+  function listaApi(payload, chave) {
+    if (Array.isArray(payload)) return payload;
+    return payload?.[chave] || [];
+  }
+
+  function montarQuery(params) {
+    const query = new URLSearchParams();
+    Object.entries(params).forEach(([chave, valor]) => {
+      if (valor) query.set(chave, valor);
+    });
+    return query.toString();
+  }
+
+  async function buscarDesempenho(url, chave) {
+    const r = await fetch(url, { headers: authHeader() });
+    if (!r.ok) throw new Error("erro");
+    return listaApi(await r.json(), chave);
+  }
+
+  function atualizarFiltrosPesquisaveisDesempenho() {
+    if (!window.SearchableSelect) return;
+
+    SearchableSelect.enhance(document.getElementById("selectCursoAluno"), { placeholder: t("Pesquise o curso") });
+    SearchableSelect.enhance(document.getElementById("selectTurmaAlunoFiltro"), { placeholder: t("Pesquise a turma") });
+    SearchableSelect.enhance(document.getElementById("selectAluno"), { placeholder: t("Pesquise o aluno") });
+    SearchableSelect.enhance(document.getElementById("selectCursoRel"), { placeholder: t("Pesquise o curso") });
+    if (isCoordenacaoDesempenho()) {
+      SearchableSelect.enhance(document.getElementById("selectProfessorRel"), { placeholder: t("Pesquise o professor") });
+    }
+    SearchableSelect.enhance(document.getElementById("selectTurmaRel"), { placeholder: t("Pesquise a turma") });
+    SearchableSelect.enhance(document.getElementById("selectMateriaRel"), { placeholder: t("Pesquise a matéria") });
+  }
+
+  function configurarFiltroProfessorDesempenho() {
+    const grupoProfessor = document.getElementById("grupoProfessorRel");
+    if (!grupoProfessor) return;
+    const mostrar = isCoordenacaoDesempenho();
+    grupoProfessor.hidden = !mostrar;
+    grupoProfessor.style.display = mostrar ? "" : "none";
+  }
+
+  function removerFiltroProfessorDesempenho() {
+    document.getElementById("grupoProfessorRel")?.remove();
+  }
+
+  function textoOpcaoTurma(turma) {
+    const nome = turma.nome || "";
+    const periodo = turma.periodo;
+    const nomeNormalizado = String(nome)
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .replace(/[º°]/g, "o")
+      .toLowerCase();
+    if (!periodo || nomeNormalizado.includes(`${periodo}o periodo`) || nomeNormalizado.includes(`${periodo} periodo`)) {
+      return nome;
+    }
+    return `${nome} - ${periodo}º Período`;
+  }
+
+  function resetarSelectDesempenho(select, texto, disabled = true) {
+    if (!select) return;
+    select.innerHTML = `<option value="">${t(texto)}</option>`;
+    select.disabled = disabled;
+  }
+
+  function preencherSelectDesempenho(select, itens, textoVazio, formatador = (item) => item.nome, selecionado = "") {
+    if (!select) return;
+    select.innerHTML = `<option value="">${t(textoVazio)}</option>`;
+    itens.forEach((item) => {
+      const opt = document.createElement("option");
+      opt.value = item.id;
+      opt.textContent = formatador(item);
+      opt.dataset.i18nDynamic = "true";
+      if (selecionado && String(item.id) === String(selecionado)) opt.selected = true;
+      select.appendChild(opt);
+    });
+    select.disabled = itens.length === 0;
+  }
+
+  function atualizarBotaoRelatorioDesempenho() {
+    const btn = document.getElementById("btnRelatorioTurma");
+    if (!btn) return;
+    const turmaId = document.getElementById("selectTurmaRel")?.value;
+    const materiaId = document.getElementById("selectMateriaRel")?.value;
+    btn.disabled = !turmaId || !materiaId;
+  }
+
+  function mostrarVazioDesempenho() {
+    const painel = document.getElementById("painel-aluno");
+    if (!painel || alunoSelecionadoInicial) return;
+    painel.innerHTML = `
+      <i class="ph ph-magnifying-glass"></i>
+      <p>${t("Selecione curso, turma e aluno para visualizar o desempenho.")}</p>`;
+  }
+
+  async function carregarCursosDesempenho() {
+    const cursoAluno = document.getElementById("selectCursoAluno");
+    const cursoRelatorio = document.getElementById("selectCursoRel");
     try {
-      const r = await fetch("/api/desempenho/turmas");
-      const turmas = await r.json();
-      turmas.forEach(t => {
-        const opt = document.createElement("option");
-        opt.value = t.id;
-        opt.textContent = `${t.curso_nome} — ${t.nome} (${t.periodo}º per.)`;
-        sel.appendChild(opt);
-      });
-    } catch (e) { console.error("Erro ao carregar turmas", e); }
+      const cursos = await buscarDesempenho("/api/desempenho/cursos", "cursos");
+      preencherSelectDesempenho(cursoAluno, cursos, "Selecione o curso");
+      preencherSelectDesempenho(cursoRelatorio, cursos, "Selecione o curso");
+      if (!isCoordenacaoDesempenho() && cursos.length === 1) {
+        cursoAluno.value = String(cursos[0].id);
+        cursoRelatorio.value = String(cursos[0].id);
+      }
+    } catch (e) {
+      resetarSelectDesempenho(cursoAluno, "Erro ao carregar");
+      resetarSelectDesempenho(cursoRelatorio, "Erro ao carregar");
+    }
+    resetarSelectDesempenho(document.getElementById("selectTurmaAlunoFiltro"), "Selecione a turma");
+    resetarSelectDesempenho(document.getElementById("selectAluno"), "Selecione o aluno");
+    resetarSelectDesempenho(document.getElementById("selectProfessorRel"), "Todos os professores");
+    resetarSelectDesempenho(document.getElementById("selectTurmaRel"), "Selecione a turma");
+    resetarSelectDesempenho(document.getElementById("selectMateriaRel"), "Selecione a turma primeiro");
+    configurarFiltroProfessorDesempenho();
+    atualizarBotaoRelatorioDesempenho();
+    atualizarFiltrosPesquisaveisDesempenho();
+
+    if (!isCoordenacaoDesempenho() && cursoRelatorio?.value) {
+      await carregarTurmasRelatorio();
+    }
+  }
+
+  async function carregarTurmasAluno() {
+    const cursoId = document.getElementById("selectCursoAluno")?.value || "";
+    const turmaSelect = document.getElementById("selectTurmaAlunoFiltro");
+    resetarSelectDesempenho(turmaSelect, "Selecione a turma");
+    resetarSelectDesempenho(document.getElementById("selectAluno"), "Selecione o aluno");
+    mostrarVazioDesempenho();
+    if (!cursoId) { atualizarFiltrosPesquisaveisDesempenho(); return; }
+
+    const query = montarQuery({ curso_id: cursoId });
+    const turmas = await buscarDesempenho(`/api/desempenho/turmas?${query}`, "turmas").catch(() => []);
+    preencherSelectDesempenho(turmaSelect, turmas, "Selecione a turma", textoOpcaoTurma);
+    atualizarFiltrosPesquisaveisDesempenho();
+  }
+
+  async function carregarAlunosDesempenho() {
+    const cursoId = document.getElementById("selectCursoAluno")?.value || "";
+    const turmaId = document.getElementById("selectTurmaAlunoFiltro")?.value || "";
+    const alunoSelect = document.getElementById("selectAluno");
+    resetarSelectDesempenho(alunoSelect, "Selecione o aluno");
+    mostrarVazioDesempenho();
+    if (!cursoId || !turmaId) { atualizarFiltrosPesquisaveisDesempenho(); return; }
+
+    const query = montarQuery({ curso_id: cursoId, turma_id: turmaId });
+    const alunos = await buscarDesempenho(`/api/desempenho/alunos?${query}`, "alunos").catch(() => []);
+    preencherSelectDesempenho(alunoSelect, alunos, "Selecione o aluno");
+    if (alunoSelecionadoInicial) {
+      alunoSelect.value = alunoSelecionadoInicial;
+    }
+    atualizarFiltrosPesquisaveisDesempenho();
+  }
+
+  function filtrarAluno(id) {
+    if (!id) {
+      mostrarVazioDesempenho();
+      return;
+    }
+    window.location.href = `/desempenho?aluno=${id}`;
+  }
+
+  async function carregarProfessoresRelatorio() {
+    const cursoId = document.getElementById("selectCursoRel")?.value || "";
+    const professorSelect = document.getElementById("selectProfessorRel");
+    const coord = isCoordenacaoDesempenho();
+    configurarFiltroProfessorDesempenho();
+    const professorSelecionado = professorSelect?.value || "";
+    resetarSelectDesempenho(professorSelect, "Todos os professores");
+    if (!coord) { atualizarFiltrosPesquisaveisDesempenho(); return; }
+    if (!cursoId) { atualizarFiltrosPesquisaveisDesempenho(); return; }
+
+    try {
+      const professores = await buscarDesempenho(`/api/desempenho/professores?${montarQuery({ curso_id: cursoId })}`, "professores");
+      preencherSelectDesempenho(professorSelect, professores, "Todos os professores", (item) => item.nome, professorSelecionado);
+      professorSelect.disabled = false;
+    } catch (e) {
+      resetarSelectDesempenho(professorSelect, "Erro ao carregar");
+    }
+    atualizarFiltrosPesquisaveisDesempenho();
+  }
+
+  async function carregarTurmasRelatorio() {
+    const cursoId = document.getElementById("selectCursoRel")?.value || "";
+    const professorId = isCoordenacaoDesempenho() ? (document.getElementById("selectProfessorRel")?.value || "") : "";
+    const turmaSelect = document.getElementById("selectTurmaRel");
+    const turmaSelecionada = turmaSelect?.value || "";
+    resetarSelectDesempenho(turmaSelect, "Selecione a turma");
+    resetarSelectDesempenho(document.getElementById("selectMateriaRel"), "Selecione a turma primeiro");
+    atualizarBotaoRelatorioDesempenho();
+    if (!cursoId) { atualizarFiltrosPesquisaveisDesempenho(); return; }
+
+    try {
+      const turmas = await buscarDesempenho(`/api/desempenho/turmas?${montarQuery({ curso_id: cursoId, professor_id: professorId })}`, "turmas");
+      preencherSelectDesempenho(turmaSelect, turmas, "Selecione a turma", textoOpcaoTurma, turmaSelecionada);
+      if (!turmaSelect.value && turmas.length === 1) turmaSelect.value = String(turmas[0].id);
+      await carregarMateriasPorTurma(turmaSelect.value);
+    } catch (e) {
+      resetarSelectDesempenho(turmaSelect, "Erro ao carregar");
+      resetarSelectDesempenho(document.getElementById("selectMateriaRel"), "Selecione a turma primeiro");
+      atualizarBotaoRelatorioDesempenho();
+    }
+    atualizarFiltrosPesquisaveisDesempenho();
   }
 
   async function carregarMateriasPorTurma(turmaId) {
-    const sel = document.getElementById("selectMateriaRel");
-    sel.innerHTML = '<option value="">— carregando... —</option>';
-    if (!turmaId) { sel.innerHTML = '<option value="">— selecione a turma primeiro —</option>'; return; }
+    const materiaSelect = document.getElementById("selectMateriaRel");
+    resetarSelectDesempenho(materiaSelect, "Selecione a turma primeiro");
+    atualizarBotaoRelatorioDesempenho();
+    if (!turmaId) { atualizarFiltrosPesquisaveisDesempenho(); return; }
+
+    const professorId = isCoordenacaoDesempenho() ? (document.getElementById("selectProfessorRel")?.value || "") : "";
     try {
-      const r = await fetch(`/api/desempenho/materias?turma_id=${turmaId}`);
-      const materias = await r.json();
-      sel.innerHTML = '<option value="">— selecione —</option>';
-      materias.forEach(m => {
-        const opt = document.createElement("option");
-        opt.value = m.id;
-        opt.textContent = m.nome;
-        sel.appendChild(opt);
-      });
-    } catch (e) { sel.innerHTML = '<option value="">Erro ao carregar</option>'; }
+      const materias = await buscarDesempenho(`/api/desempenho/materias?${montarQuery({ turma_id: turmaId, professor_id: professorId })}`, "materias");
+      preencherSelectDesempenho(materiaSelect, materias, "Selecione a matéria");
+      if (materias.length === 1) materiaSelect.value = String(materias[0].id);
+    } catch (e) {
+      resetarSelectDesempenho(materiaSelect, "Erro ao carregar");
+    }
+    atualizarBotaoRelatorioDesempenho();
+    atualizarFiltrosPesquisaveisDesempenho();
   }
 
-  carregarTurmas();
+  async function atualizarFiltrosRelatorio() {
+    resetarSelectDesempenho(document.getElementById("selectTurmaRel"), "Selecione a turma");
+    resetarSelectDesempenho(document.getElementById("selectMateriaRel"), "Selecione a turma primeiro");
+    atualizarBotaoRelatorioDesempenho();
+    await carregarProfessoresRelatorio();
+    await carregarTurmasRelatorio();
+  }
+
+  function limparFiltrosAluno() {
+    const curso = document.getElementById("selectCursoAluno");
+    if (curso) curso.value = "";
+    resetarSelectDesempenho(document.getElementById("selectTurmaAlunoFiltro"), "Selecione a turma");
+    resetarSelectDesempenho(document.getElementById("selectAluno"), "Selecione o aluno");
+    atualizarFiltrosPesquisaveisDesempenho();
+    if (alunoSelecionadoInicial) {
+      window.location.href = "/desempenho";
+      return;
+    }
+    mostrarVazioDesempenho();
+  }
+
+  function limparFiltrosRelatorio() {
+    const curso = document.getElementById("selectCursoRel");
+    if (curso) curso.value = "";
+    resetarSelectDesempenho(document.getElementById("selectProfessorRel"), "Todos os professores");
+    resetarSelectDesempenho(document.getElementById("selectTurmaRel"), "Selecione a turma");
+    resetarSelectDesempenho(document.getElementById("selectMateriaRel"), "Selecione a turma primeiro");
+    atualizarBotaoRelatorioDesempenho();
+    atualizarFiltrosPesquisaveisDesempenho();
+  }
+
+  async function inicializarFiltrosDesempenho() {
+    const cursoAluno = document.getElementById("selectCursoAluno");
+    const turmaAluno = document.getElementById("selectTurmaAlunoFiltro");
+    const alunoSelect = document.getElementById("selectAluno");
+    const cursoRel = document.getElementById("selectCursoRel");
+    const professorRel = document.getElementById("selectProfessorRel");
+    const turmaRel = document.getElementById("selectTurmaRel");
+    const materiaRel = document.getElementById("selectMateriaRel");
+
+    cursoAluno?.addEventListener("change", carregarTurmasAluno);
+    turmaAluno?.addEventListener("change", carregarAlunosDesempenho);
+    alunoSelect?.addEventListener("change", () => filtrarAluno(alunoSelect.value));
+    cursoRel?.addEventListener("change", atualizarFiltrosRelatorio);
+    professorRel?.addEventListener("change", carregarTurmasRelatorio);
+    turmaRel?.addEventListener("change", () => carregarMateriasPorTurma(turmaRel.value));
+    materiaRel?.addEventListener("change", atualizarBotaoRelatorioDesempenho);
+    document.getElementById("btnLimparAluno")?.addEventListener("click", limparFiltrosAluno);
+    document.getElementById("btnLimparRelatorio")?.addEventListener("click", limparFiltrosRelatorio);
+
+    mostrarVazioDesempenho();
+    atualizarFiltrosPesquisaveisDesempenho();
+    await carregarCursosDesempenho();
+    if (document.getElementById("selectCursoAluno")?.value) {
+      await carregarTurmasAluno();
+    }
+  }
 
   /* ── Gráficos ocultos para o PDF da turma ── */
   let pizzaChart = null;
@@ -361,19 +678,19 @@
     const turmaId   = document.getElementById('selectTurmaRel').value;
     const materiaId = document.getElementById('selectMateriaRel').value;
     if (!turmaId || !materiaId) {
-      Swal.fire({ icon: "warning", title: "Atenção", text: "Selecione turma e matéria antes de exportar." });
+      Swal.fire({ icon: "warning", title: t("Atenção"), text: t("Selecione turma e matéria antes de exportar.") });
       return;
     }
 
-    Swal.fire({ title: "Gerando relatório...", allowOutsideClick: false, didOpen: () => Swal.showLoading() });
+    Swal.fire({ title: t("Gerando relatório..."), allowOutsideClick: false, didOpen: () => Swal.showLoading() });
 
     let data;
     try {
-      const r = await fetch(`/api/desempenho/relatorio-turma?turma_id=${turmaId}&materia_id=${materiaId}`);
+      const r = await fetch(`/api/desempenho/relatorio-turma?turma_id=${turmaId}&materia_id=${materiaId}`, { headers: authHeader() });
       data = await r.json();
-      if (data.erro) throw new Error(data.erro);
+      if (!r.ok || data.erro) throw new Error(data.erro);
     } catch (e) {
-      Swal.fire({ icon: "error", title: "Erro", text: "Não foi possível carregar os dados." });
+      Swal.fire({ icon: "error", title: t("Erro"), text: t("Não foi possível carregar os dados.") });
       return;
     }
 
@@ -588,7 +905,7 @@
     {% if dados %}
     const { jsPDF } = window.jspdf;
 
-    Swal.fire({ title: "Gerando relatório...", allowOutsideClick: false, didOpen: () => Swal.showLoading() });
+    Swal.fire({ title: t("Gerando relatório..."), allowOutsideClick: false, didOpen: () => Swal.showLoading() });
 
     const graficoImg = document.getElementById('graficoNotas').toDataURL('image/png');
 
@@ -625,7 +942,7 @@
 
     // Dados do aluno
     pdf.setFillColor(240, 249, 249);
-    pdf.roundedRect(14, y, W - 28, 36, 4, 4, 'F');
+    pdf.roundedRect(14, y, W - 28, 28, 4, 4, 'F');
     pdf.setFont("helvetica", "bold");
     pdf.setFontSize(13);
     pdf.setTextColor(23, 60, 74);
@@ -633,9 +950,8 @@
     pdf.setFont("helvetica", "normal");
     pdf.setFontSize(10);
     pdf.setTextColor(90, 110, 130);
-    pdf.text("Matrícula: {{ dados.matricula }}", 20, y + 20);
-    pdf.text("Turma: {{ dados.periodo }}", 20, y + 28);
-    y += 46;
+    pdf.text("Turma: {{ dados.turma }}", 20, y + 20);
+    y += 38;
 
     // Frequência
     y = separador(y);
@@ -649,7 +965,6 @@
       ["Total de aulas", "{{ dados.total_aulas }}"],
       ["Presenças",      "{{ dados.presencas }} ({{ dados.pct_frequencia }}%)"],
       ["Faltas",         "{{ dados.faltas }} ({{ dados.pct_faltas }}%)"],
-      ["Participação",   "{{ dados.participacao }}%"],
       ["Frequência",     "{{ dados.pct_frequencia }}%"],
     ];
 

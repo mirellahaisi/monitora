@@ -117,11 +117,11 @@
       <div class="form-row">
         <div class="form-group">
           <label for="inputDataInicio">Data / hora início *</label>
-          <input type="datetime-local" id="inputDataInicio">
+          <input type="text" id="inputDataInicio" data-date-input="datetime-local" placeholder="DD/MM/AAAA HH:MM" autocomplete="off">
         </div>
         <div class="form-group">
           <label for="inputDataFim">Data / hora fim</label>
-          <input type="datetime-local" id="inputDataFim">
+          <input type="text" id="inputDataFim" data-date-input="datetime-local" placeholder="DD/MM/AAAA HH:MM" autocomplete="off">
         </div>
       </div>
 
@@ -166,7 +166,8 @@
       <div class="form-group hidden" id="grupoPessoal" style="flex-direction:row;align-items:center;gap:10px;">
         <input type="checkbox" id="checkPessoal" style="width:18px;height:18px;accent-color:var(--accent);cursor:pointer;flex-shrink:0;">
         <label for="checkPessoal" style="font-size:0.85rem;font-weight:600;color:var(--mid);text-transform:none;letter-spacing:0;cursor:pointer;">
-          👤 Evento pessoal (visível só para mim)
+          <span data-i18n-ignore aria-hidden="true">&#128100;</span>
+          <span>Evento pessoal (visível só para mim)</span>
         </label>
       </div>
 
@@ -306,6 +307,17 @@
 
     function t(texto) {
       return window.MonitoraI18n?.t(texto) || texto;
+    }
+
+    function formatarLabelTurma(turma) {
+      if (!turma) return t("Geral");
+      const nome = turma.nome || turma.turma_nome || t("Turma");
+      const periodo = turma.periodo || turma.turma_periodo;
+      const nomeNormalizado = String(nome).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+      if (!periodo || nomeNormalizado.includes(`${periodo}o periodo`) || nomeNormalizado.includes(`${periodo} periodo`)) {
+        return nome;
+      }
+      return `${nome} - ${periodo}o Periodo`;
     }
 
     function capitalizar(texto) {
@@ -588,7 +600,7 @@
       const globalOpt = isCoord ? `<option value="">${t("Global (todas as turmas)")}</option>` : `<option value="">${t("Selecione a turma...")}</option>`;
       selTurma.innerHTML = globalOpt;
       turmasOpcoes.forEach(turma => {
-        selTurma.innerHTML += `<option value="${turma.id}">${turma.nome}${turma.periodo ? ` – P${turma.periodo}` : ""}</option>`;
+        selTurma.innerHTML += `<option value="${turma.id}">${formatarLabelTurma(turma)}</option>`;
       });
 
       // Matéria começa limpa; só professor usa, preenchida ao mudar turma
@@ -631,6 +643,7 @@
       corSelecionada = CORES[0];
       preencherSelects();
       inicializarSwatches();
+      atualizarPlaceholdersDataEvento();
       document.getElementById("modalEvento").classList.add("open");
     }
 
@@ -650,6 +663,7 @@
 
       preencherSelects();
       inicializarSwatches();
+      atualizarPlaceholdersDataEvento();
 
       if (papelUsuario !== "aluno" && !ev.pessoal) {
         document.getElementById("selectTurma").value = ev.fk_turma_id || "";
@@ -681,9 +695,81 @@
       document.getElementById("modalEvento").classList.remove("open");
     }
 
+    function idiomaCalendario() {
+      return window.MonitoraI18n?.getLanguage?.() || "pt";
+    }
+
+    function calendarioUsaFormatoAmericano() {
+      return idiomaCalendario() === "en";
+    }
+
+    function placeholderDataEvento() {
+      return calendarioUsaFormatoAmericano() ? "MM/DD/YYYY HH:MM" : "DD/MM/AAAA HH:MM";
+    }
+
+    function atualizarPlaceholdersDataEvento() {
+      ["inputDataInicio", "inputDataFim"].forEach((id) => {
+        const input = document.getElementById(id);
+        if (!input) return;
+        const placeholder = placeholderDataEvento();
+        input.placeholder = placeholder;
+        if (input._flatpickr?.altInput) input._flatpickr.altInput.placeholder = placeholder;
+      });
+    }
+
+    function criarDataLocalEvento(ano, mes, dia, hora = 0, minuto = 0, segundo = 0) {
+      const data = new Date(ano, mes - 1, dia, hora, minuto, segundo);
+      if (
+        data.getFullYear() !== Number(ano) ||
+        data.getMonth() !== Number(mes) - 1 ||
+        data.getDate() !== Number(dia) ||
+        data.getHours() !== Number(hora) ||
+        data.getMinutes() !== Number(minuto)
+      ) return null;
+      data.setSeconds(0, 0);
+      return data;
+    }
+
     function obterDataEvento(valor) {
       if (!valor) return null;
-      const data = new Date(valor);
+      if (valor instanceof Date) {
+        if (Number.isNaN(valor.getTime())) return null;
+        const data = new Date(valor.getTime());
+        data.setSeconds(0, 0);
+        return data;
+      }
+
+      const texto = String(valor).trim();
+      const iso = texto.match(/^(\d{4})[-\/](\d{2})[-\/](\d{2})(?:[T\s](\d{2}):(\d{2})(?::(\d{2}))?)?(?:\.\d+)?(Z|[+-]\d{2}:?\d{2})?$/i);
+      if (iso) {
+        if (iso[7]) {
+          const data = new Date(texto);
+          if (Number.isNaN(data.getTime())) return null;
+          data.setSeconds(0, 0);
+          return data;
+        }
+        return criarDataLocalEvento(iso[1], iso[2], iso[3], iso[4] || 0, iso[5] || 0, iso[6] || 0);
+      }
+
+      const br = texto.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})(?:[,\s]+(\d{1,2}):(\d{2})(?::(\d{2}))?)?$/);
+      if (br) {
+        const primeiro = Number(br[1]);
+        const segundo = Number(br[2]);
+        const hora = br[4] || 0;
+        const minuto = br[5] || 0;
+        const segundoData = br[6] || 0;
+        const formatos = calendarioUsaFormatoAmericano()
+          ? [[primeiro, segundo], [segundo, primeiro]]
+          : [[segundo, primeiro], [primeiro, segundo]];
+
+        for (const [mes, dia] of formatos) {
+          const data = criarDataLocalEvento(br[3], mes, dia, hora, minuto, segundoData);
+          if (data) return data;
+        }
+        return null;
+      }
+
+      const data = new Date(texto);
       if (Number.isNaN(data.getTime())) return null;
       data.setSeconds(0, 0);
       return data;
@@ -868,6 +954,9 @@
         return;
       }
 
+      payload.data_inicio = formatarDataEventoComparacao(payload.data_inicio);
+      payload.data_fim = payload.data_fim ? formatarDataEventoComparacao(payload.data_fim) : null;
+
       if (eventoEmEdicao && !eventoFoiAlterado(payload)) {
         Swal.fire(t("Atenção"), t("Nenhum dado foi atualizado."), "info");
         return;
@@ -960,7 +1049,7 @@
       }
 
       // Turma: se pessoal, mostra badge
-      document.getElementById("detalheTurma").textContent = ev.pessoal ? `👤 ${t("Evento pessoal")}` : (ev.turma_nome || t("Geral"));
+      document.getElementById("detalheTurma").textContent = ev.pessoal ? `👤 ${t("Evento pessoal")}` : formatarLabelTurma(ev);
 
       // Botões de editar/deletar somente para o próprio criador
       const ehDono = ev.fk_criador_id === idUsuarioLogado;
@@ -1157,6 +1246,7 @@
     });
 
     document.addEventListener("monitora:languagechange", () => {
+      atualizarPlaceholdersDataEvento();
       renderizarCalendario();
       if (document.getElementById("monthPickerDropdown").classList.contains("open")) {
         renderizarPicker();

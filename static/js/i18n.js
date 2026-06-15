@@ -197,7 +197,7 @@
       "minha frequencia": "My Attendance",
       "minha turma": "My Class",
       "minimizar menu": "Minimize menu",
-      "monitore o desempenho academico com precisao": "Monitor academic performance with precision",
+      "monitore o desempenho academico com precisao": "Monitor academic performaces with precision",
       "mostrando": "Showing",
       "nascimento": "Birth date",
       "nenhum aluno encontrado para essa selecao.": "No student found for this selection.",
@@ -223,6 +223,9 @@
       "perfis de acesso — aluno, professor e coordenacao": "Access profiles - student, teacher, and coordination",
       "pesquisar": "Search",
       "pesquisar materia": "Search subject",
+      "pesquisar aluno...": "Search student...",
+      "pesquisar materia...": "Search subject...",
+      "pesquisar professor...": "Search teacher...",
       "pesquise o aluno": "Search student",
       "pesquise o curso": "Search course",
       "pesquise o professor": "Search teacher",
@@ -231,7 +234,7 @@
       "plataforma academica": "Academic Platform",
       "preencha apenas se quiser alterar a senha": "Fill in only if you want to change the password",
       "preencha e-mail, senha atual e nova senha.": "Fill in email, current password, and new password.",
-      "presenca": "Attendance",
+      "presenca": "Roll Call",
       "pronto para comecar?": "Ready to start?",
       "projeto desenvolvido por estudantes comprometidos com a inovacao na educacao.": "Project developed by students committed to innovation in education.",
       "professor": "Teacher",
@@ -327,8 +330,8 @@
       "buscar por nome ou codigo...": "Search by name or code...",
       "cadastre, edite e gerencie as disciplinas da instituicao": "Register, edit, and manage institution subjects",
       "cadastre, edite e gerencie os cursos disponiveis na instituicao": "Register, edit, and manage available courses",
-      "carga horaria": "Course load",
-      "carga horaria (h)": "Course load (h)",
+      "carga horaria": "Workload",
+      "carga horaria (h)": "Workload (h)",
       "carregando alunos...": "Loading students...",
       "carregando cursos...": "Loading courses...",
       "carregando materias...": "Loading subjects...",
@@ -385,12 +388,15 @@
       "gestao de materias": "Subject Management",
       "inativa": "Inactive",
       "inativo": "Inactive",
-      "informe a carga horaria.": "Enter the course load.",
+      "informe a carga horaria.": "Enter the workload.",
+      "informe a carga horaria da materia.": "Enter the subject workload.",
+      "informe o codigo da materia.": "Enter the subject code.",
+      "informe o prefixo do curso.": "Enter the course prefix.",
       "informe o codigo.": "Enter the code.",
       "informe o nome da materia.": "Enter the subject name.",
       "informe o nome do curso.": "Enter the course name.",
       "informe o prefixo.": "Enter the prefix.",
-      "informe uma carga horaria valida (min. 1h).": "Enter a valid course load (min. 1h).",
+      "informe uma carga horaria valida (min. 1h).": "Enter a valid workload (min. 1h).",
       "lancamento de notas": "Grade entry",
       "leram": "read",
       "mais": "more",
@@ -517,7 +523,7 @@
       "o titulo deve ter mais de 3 caracteres": "The title must be longer than 3 characters",
       "papel": "Role",
       "preencha o titulo": "Fill in the title",
-      "registro de presenca": "Attendance record",
+      "registro de presenca": "Roll call record",
       "reprovado": "Failed",
       "reprovados": "Failed",
       "selecione o coordenador": "Select the coordinator",
@@ -571,6 +577,7 @@
       "nenhum usuario encontrado": "No users found",
       "todos os papeis": "All roles",
       "excluir turma?": "Delete class?",
+      "excluir turma": "Delete class",
       "pesquise e selecione um aluno da lista.": "Search and select a student from the list.",
       "pesquise e selecione uma materia da lista.": "Search and select a subject from the list.",
       "pesquise e selecione um professor da lista.": "Search and select a teacher from the list.",
@@ -844,6 +851,9 @@
       "perfis de acesso — aluno, professor e coordenacao": "Perfiles de acceso: estudiante, profesor y coordinación",
       "pesquisar": "Buscar",
       "pesquisar materia": "Buscar asignatura",
+      "pesquisar aluno...": "Buscar estudiante...",
+      "pesquisar materia...": "Buscar asignatura...",
+      "pesquisar professor...": "Buscar profesor...",
       "pesquise o aluno": "Busca el estudiante",
       "pesquise o curso": "Busca el curso",
       "pesquise o professor": "Busca el profesor",
@@ -852,7 +862,7 @@
       "plataforma academica": "Plataforma académica",
       "preencha apenas se quiser alterar a senha": "Completa solo si quieres cambiar la contraseña",
       "preencha e-mail, senha atual e nova senha.": "Completa correo, contraseña actual y nueva contraseña.",
-      "presenca": "Asistencia",
+      "presenca": "Pase de lista",
       "pronto para comecar?": "¿Listo para comenzar?",
       "projeto desenvolvido por estudantes comprometidos com a inovacao na educacao.": "Proyecto desarrollado por estudiantes comprometidos con la innovación en la educación.",
       "professor": "Profesor",
@@ -1006,6 +1016,9 @@
       "inativa": "Inactiva",
       "inativo": "Inactivo",
       "informe a carga horaria.": "Ingresa la carga horaria.",
+      "informe a carga horaria da materia.": "Ingresa la carga horaria de la asignatura.",
+      "informe o codigo da materia.": "Ingresa el codigo de la asignatura.",
+      "informe o prefixo do curso.": "Ingresa el prefijo del curso.",
       "informe o codigo.": "Ingresa el código.",
       "informe o nome da materia.": "Ingresa el nombre de la asignatura.",
       "informe o nome do curso.": "Ingresa el nombre del curso.",
@@ -1131,7 +1144,7 @@
       "o titulo deve ter mais de 3 caracteres": "El título debe tener más de 3 caracteres",
       "papel": "Rol",
       "preencha o titulo": "Complete el título",
-      "registro de presenca": "Registro de asistencia",
+      "registro de presenca": "Registro de pase de lista",
       "reprovado": "Reprobado",
       "reprovados": "Reprobados",
       "selecione o coordenador": "Seleccione el coordinador",
@@ -1177,6 +1190,7 @@
       "nenhum usuario encontrado": "No se encontraron usuarios",
       "todos os papeis": "Todos los roles",
       "excluir turma?": "¿Eliminar clase?",
+      "excluir turma": "Eliminar grupo",
       "pesquise e selecione um aluno da lista.": "Busque y seleccione un alumno de la lista.",
       "pesquise e selecione uma materia da lista.": "Busque y seleccione una materia de la lista.",
       "pesquise e selecione um professor da lista.": "Busque y seleccione un profesor de la lista.",
@@ -1284,7 +1298,7 @@
     "monitora+ | mensagens": "Monitora+ | Messages",
     "monitora+ | notas": "Monitora+ | Grades",
     "monitora+ | perfil": "Monitora+ | Profile",
-    "monitora+ | presenca": "Monitora+ | Attendance",
+    "monitora+ | presenca": "Monitora+ | Roll Call",
     "monitora+ | sistema de monitoramento academico": "Monitora+ | Academic Monitoring System",
     "monitora+ | turmas": "Monitora+ | Classes",
     "nao foi possivel excluir.": "Could not delete.",
@@ -1421,6 +1435,28 @@
     "ocultar senha": "Hide password",
     "mostrar senha": "Show password",
     // Comum
+    "1 a 100": "1 to 100",
+    "baixar relatorio": "Download report",
+    "evento pessoal (visivel so para mim)": "Personal event (visible only to me)",
+    "erro ao carregar": "Error loading",
+    "informe a carga horaria da materia.": "Enter the subject workload.",
+    "informe o codigo da materia.": "Enter the subject code.",
+    "informe o prefixo do curso.": "Enter the course prefix.",
+    "materias encontradas": "subjects found",
+    "matérias encontradas": "subjects found",
+    "a turma": "The class",
+    "sera desativada. esta acao nao pode ser desfeita.": "will be deactivated. This action cannot be undone.",
+    "gerenciar turma": "Manage class",
+    "materias e professores": "Subjects and teachers",
+    "matricular aluno": "Enroll student",
+    "vincular materia": "Link subject",
+    "sem professor atribuido.": "No teacher assigned.",
+    "pesquisar aluno...": "Search student...",
+    "pesquisar materia...": "Search subject...",
+    "pesquisar professor...": "Search teacher...",
+    "filtrar matriculados...": "Filter enrolled students...",
+    "todas as turmas": "All classes",
+    "cursos encontrados": "courses found",
     "deseja sair?": "Do you want to sign out?",
     "sua sessao sera encerrada.": "Your session will be terminated.",
     "sim, sair": "Yes, sign out",
@@ -1466,6 +1502,17 @@
     "instituicao": "institución",
     "materia removida": "Asignatura eliminada",
     "materia removida!": "¡Asignatura eliminada!",
+    "a turma": "El grupo",
+    "sera desativada. esta acao nao pode ser desfeita.": "será desactivado. Esta acción no se puede deshacer.",
+    "gerenciar turma": "Gestionar grupo",
+    "materias e professores": "Asignaturas y profesores",
+    "matricular aluno": "Matricular estudiante",
+    "vincular materia": "Vincular asignatura",
+    "sem professor atribuido.": "Sin profesor asignado.",
+    "pesquisar aluno...": "Buscar estudiante...",
+    "pesquisar materia...": "Buscar asignatura...",
+    "pesquisar professor...": "Buscar profesor...",
+    "filtrar matriculados...": "Filtrar matriculados...",
     "monitora+ | calendario": "Monitora+ | Calendario",
     "monitora+ | cursos": "Monitora+ | Cursos",
     "monitora+ | frequencia": "Monitora+ | Asistencia",
@@ -1476,7 +1523,7 @@
     "monitora+ | mensagens": "Monitora+ | Mensajes",
     "monitora+ | notas": "Monitora+ | Notas",
     "monitora+ | perfil": "Monitora+ | Perfil",
-    "monitora+ | presenca": "Monitora+ | Asistencia",
+    "monitora+ | presenca": "Monitora+ | Pase de lista",
     "monitora+ | sistema de monitoramento academico": "Monitora+ | Sistema de Monitoreo Académico",
     "monitora+ | turmas": "Monitora+ | Grupos",
     "nao foi possivel excluir.": "No fue posible eliminar.",
@@ -1628,9 +1675,94 @@
     "ocultar senha": "Ocultar contraseña",
     "mostrar senha": "Mostrar contraseña",
     // Comum
+    "1 a 100": "1 a 100",
+    "baixar relatorio": "Descargar informe",
+    "evento pessoal (visivel so para mim)": "Evento personal (visible solo para mi)",
+    "erro ao carregar": "Error al cargar",
+    "informe a carga horaria da materia.": "Ingresa la carga horaria de la asignatura.",
+    "informe o codigo da materia.": "Ingresa el codigo de la asignatura.",
+    "informe o prefixo do curso.": "Ingresa el prefijo del curso.",
+    "materias encontradas": "asignaturas encontradas",
+    "matérias encontradas": "asignaturas encontradas",
+    "todas as turmas": "Todos los grupos",
+    "cursos encontrados": "cursos encontrados",
     "deseja sair?": "¿Deseas salir?",
     "sua sessao sera encerrada.": "Tu sesión será cerrada.",
     "sim, sair": "Sí, salir"
+  });
+
+  Object.assign(TEXT.en, {
+    "a materia e opcional para coordenadores.": "The subject is optional for coordinators.",
+    "alunos aprovados x reprovados": "Passed vs. failed students",
+    "carregando alunos.": "Loading students.",
+    "coordenador": "Coordinator",
+    "distribuicao de medias": "Grade distribution",
+    "desempenho do aluno": "Student performance",
+    "erro ao carregar": "Error loading",
+    "ex.: algoritmos e estruturas de dados": "Ex.: Algorithms and Data Structures",
+    "exportar pdf": "Export PDF",
+    "exportar relatorio": "Export report",
+    "gerando relatorio...": "Generating report...",
+    "matricula:": "Student ID:",
+    "media de notas por materia": "Average grades by subject",
+    "mensagem enviada com sucesso.": "Message sent successfully.",
+    "monitora+ | desempenho": "Monitora+ | Performance",
+    "nao foi possivel carregar os dados.": "Could not load the data.",
+    "nota 1": "Grade 1",
+    "nota 2": "Grade 2",
+    "para quem": "Recipient",
+    "para quem?": "Recipient?",
+    "participacao": "Participation",
+    "relatorio da turma": "Class report",
+    "relatorio de desempenho": "Performance report",
+    "relatorio gerado dia:": "Report generated on:",
+    "selecione o aluno:": "Select the student:",
+    "selecione curso, turma e aluno para visualizar o desempenho.": "Select course, class, and student to view performance.",
+    "selecione a turma primeiro": "Select the class first",
+    "selecione turma e materia antes de exportar.": "Select a class and subject before exporting.",
+    "selecione um aluno para visualizar o desempenho.": "Select a student to view performance.",
+    "titulo": "Title",
+    "turma:": "Class:",
+    "visualize o desempenho de alunos ou exporte o relatorio de uma turma": "View student performance or export a class report",
+    "0 a 100": "0 to 100",
+    "1 a 100": "1 to 100"
+  });
+
+  Object.assign(TEXT.es, {
+    "a materia e opcional para coordenadores.": "La asignatura es opcional para coordinadores.",
+    "alunos aprovados x reprovados": "Estudiantes aprobados vs. reprobados",
+    "carregando alunos.": "Cargando estudiantes.",
+    "coordenador": "Coordinador",
+    "distribuicao de medias": "Distribución de promedios",
+    "desempenho do aluno": "Rendimiento del estudiante",
+    "erro ao carregar": "Error al cargar",
+    "ex.: algoritmos e estruturas de dados": "Ej.: Algoritmos y Estructuras de Datos",
+    "exportar pdf": "Exportar PDF",
+    "exportar relatorio": "Exportar informe",
+    "gerando relatorio...": "Generando informe...",
+    "matricula:": "Matrícula:",
+    "media de notas por materia": "Promedio de notas por asignatura",
+    "mensagem enviada com sucesso.": "Mensaje enviado con éxito.",
+    "monitora+ | desempenho": "Monitora+ | Rendimiento",
+    "nao foi possivel carregar os dados.": "No fue posible cargar los datos.",
+    "nota 1": "Nota 1",
+    "nota 2": "Nota 2",
+    "para quem": "Destinatario",
+    "para quem?": "Destinatario?",
+    "participacao": "Participación",
+    "relatorio da turma": "Informe del grupo",
+    "relatorio de desempenho": "Informe de rendimiento",
+    "relatorio gerado dia:": "Informe generado el:",
+    "selecione o aluno:": "Selecciona el estudiante:",
+    "selecione curso, turma e aluno para visualizar o desempenho.": "Selecciona curso, grupo y estudiante para ver el rendimiento.",
+    "selecione a turma primeiro": "Selecciona primero el grupo",
+    "selecione turma e materia antes de exportar.": "Selecciona grupo y asignatura antes de exportar.",
+    "selecione um aluno para visualizar o desempenho.": "Selecciona un estudiante para ver el rendimiento.",
+    "titulo": "Título",
+    "turma:": "Grupo:",
+    "visualize o desempenho de alunos ou exporte o relatorio de uma turma": "Visualiza el rendimiento de estudiantes o exporta el informe de un grupo",
+    "0 a 100": "0 a 100",
+    "1 a 100": "1 a 100"
   });
 
   const INLINE_RULES = {
@@ -1655,16 +1787,12 @@
       [/\bmateria\b/g, "subject"],
       [/\bTurma\b/g, "Class"],
       [/\bturma\b/g, "class"],
-      [/\bPeríodo\b/g, "Period"],
-      [/\bPeriodo\b/g, "Period"],
-      [/\bperíodo\b/g, "period"],
-      [/\bperiodo\b/g, "period"],
       [/\bCódigo\b/g, "Code"],
       [/\bCodigo\b/g, "Code"],
       [/\bcurso\b/g, "course"],
       [/\bcursos\b/g, "courses"],
-      [/\bpresença\b/g, "attendance"],
-      [/\bPresença\b/g, "Attendance"],
+      [/\bpresença\b/g, "presence"],
+      [/\bPresença\b/g, "Roll Call"],
       [/\bFrequência\b/g, "Attendance"],
       [/\bfrequência\b/g, "attendance"],
       [/\bfrequencia\b/g, "attendance"],
@@ -1682,20 +1810,10 @@
       [/\bBom dia\b/g, "Good morning"],
       [/\bBoa tarde\b/g, "Good afternoon"],
       [/\bBoa noite\b/g, "Good evening"],
-      [/\bManhã\b/g, "Morning"],
-      [/\bmanhã\b/g, "morning"],
-      [/\bManha\b/g, "Morning"],
-      [/\bmanha\b/g, "morning"],
-      [/\bNoite\b/g, "Evening"],
-      [/\bnoite\b/g, "evening"],
-      [/\bTarde\b/g, "Afternoon"],
-      [/\btarde\b/g, "afternoon"],
       [/\bAno\b/g, "Year"],
       [/\bano\b/g, "year"],
       [/\bAnos\b/g, "Years"],
       [/\banos\b/g, "years"],
-      [/\bTurno\b/g, "Shift"],
-      [/\bturno\b/g, "shift"],
       [/\bEditar\b/g, "Edit"],
       [/\beditar\b/g, "edit"],
       [/\bGerir\b/g, "Manage"],
@@ -1734,16 +1852,12 @@
       [/\bmateria\b/g, "asignatura"],
       [/\bTurma\b/g, "Grupo"],
       [/\bturma\b/g, "grupo"],
-      [/\bPeríodo\b/g, "Periodo"],
-      [/\bPeriodo\b/g, "Periodo"],
-      [/\bperíodo\b/g, "periodo"],
-      [/\bperiodo\b/g, "periodo"],
       [/\bCódigo\b/g, "Código"],
       [/\bCodigo\b/g, "Código"],
       [/\bcurso\b/g, "curso"],
       [/\bcursos\b/g, "cursos"],
-      [/\bpresença\b/g, "asistencia"],
-      [/\bPresença\b/g, "Asistencia"],
+      [/\bpresença\b/g, "presencia"],
+      [/\bPresença\b/g, "Pase de lista"],
       [/\bFrequência\b/g, "Asistencia"],
       [/\bfrequência\b/g, "asistencia"],
       [/\bfrequencia\b/g, "asistencia"],
@@ -1760,20 +1874,10 @@
       [/\bBom dia\b/g, "Buenos días"],
       [/\bBoa tarde\b/g, "Buenas tardes"],
       [/\bBoa noite\b/g, "Buenas noches"],
-      [/\bManhã\b/g, "Mañana"],
-      [/\bmanhã\b/g, "mañana"],
-      [/\bManha\b/g, "Mañana"],
-      [/\bmanha\b/g, "mañana"],
-      [/\bNoite\b/g, "Noche"],
-      [/\bnoite\b/g, "noche"],
-      [/\bTarde\b/g, "Tarde"],
-      [/\btarde\b/g, "tarde"],
       [/\bAno\b/g, "Año"],
       [/\bano\b/g, "año"],
       [/\bAnos\b/g, "Años"],
       [/\banos\b/g, "años"],
-      [/\bTurno\b/g, "Turno"],
-      [/\bturno\b/g, "turno"],
       [/\bEditar\b/g, "Editar"],
       [/\beditar\b/g, "editar"],
       [/\bGerir\b/g, "Gestionar"],
@@ -1866,6 +1970,9 @@
     const numeric = translateNumericText(value, language);
     if (numeric !== value) return numeric;
 
+    const countText = translateCountText(value, language);
+    if (countText !== value) return countText;
+
     const exact = exactTranslation(value, language);
     if (exact !== value || language === "pt") return exact;
 
@@ -1908,6 +2015,26 @@
       }
     }
 
+    return value;
+  }
+
+  function translateCountText(value, language = currentLanguage) {
+    if (language === "pt") return value;
+    const raw = String(value || "");
+    const trimmed = raw.trim();
+    if (!trimmed) return value;
+
+    const count = trimmed.match(/^(\d+)\s+(materias|matérias|cursos)\s+encontrad[oa]s?$/i);
+    if (!count) return value;
+
+    const total = count[1];
+    const noun = normalizeKey(count[2]);
+    if (language === "en") {
+      return preserveWhitespace(raw, noun === "cursos" ? `${total} courses found` : `${total} subjects found`);
+    }
+    if (language === "es") {
+      return preserveWhitespace(raw, noun === "cursos" ? `${total} cursos encontrados` : `${total} asignaturas encontradas`);
+    }
     return value;
   }
 
@@ -2272,7 +2399,7 @@
   function updateDateInputLang(root) {
     const htmlLang = SUPPORTED_LANGUAGES[currentLanguage]?.htmlLang || "pt-BR";
     const target = root && typeof root.querySelectorAll === "function" ? root : document;
-    target.querySelectorAll('input[type="date"], input[type="datetime-local"]').forEach((inp) => {
+    target.querySelectorAll('input[type="date"], input[type="datetime-local"], input[data-date-input]').forEach((inp) => {
       inp.lang = htmlLang;
     });
   }
@@ -2447,8 +2574,37 @@
     window.Swal.__monitoraI18nWrapped = true;
   }
 
+  function installNativeDialogWrappers() {
+    if (window.__monitoraNativeDialogsWrapped) return;
+
+    const originalAlert = typeof window.alert === "function" ? window.alert.bind(window) : null;
+    const originalConfirm = typeof window.confirm === "function" ? window.confirm.bind(window) : null;
+    const originalPrompt = typeof window.prompt === "function" ? window.prompt.bind(window) : null;
+
+    if (originalAlert) {
+      window.alert = function (message) {
+        return originalAlert(translateHtmlFragment(message));
+      };
+    }
+
+    if (originalConfirm) {
+      window.confirm = function (message) {
+        return originalConfirm(translateHtmlFragment(message));
+      };
+    }
+
+    if (originalPrompt) {
+      window.prompt = function (message, defaultValue) {
+        return originalPrompt(translateHtmlFragment(message), defaultValue);
+      };
+    }
+
+    window.__monitoraNativeDialogsWrapped = true;
+  }
+
   function buildFlatpickrOpts(el) {
-    const isDatetime = el.type === "datetime-local";
+    const dateKind = el.dataset.dateInput || el.type;
+    const isDatetime = dateKind === "datetime-local";
     const lang = currentLanguage;
     let locale = null;
     if (lang === "pt" && typeof flatpickr !== "undefined" && flatpickr.l10ns && flatpickr.l10ns.pt) {
@@ -2477,7 +2633,7 @@
 
   function applyFlatpickr() {
     if (typeof flatpickr === "undefined") return;
-    document.querySelectorAll('input[type="date"], input[type="datetime-local"]').forEach(function (el) {
+    document.querySelectorAll('input[type="date"], input[type="datetime-local"], input[data-date-input]').forEach(function (el) {
       const opts = buildFlatpickrOpts(el);
       if (el._flatpickr) {
         const saved = el._flatpickr.selectedDates.slice();
@@ -2507,6 +2663,7 @@
     updateDateInputLang();
     installObserver();
     installSwalWrapper();
+    installNativeDialogWrappers();
     setInterval(installSwalWrapper, 500);
     setTimeout(applyFlatpickr, 0);
   }

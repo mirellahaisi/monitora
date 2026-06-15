@@ -95,6 +95,10 @@ def test_helpers_calendario():
     assert calendario._normalizar_visibilidade("alunos") == "alunos"
     assert calendario._normalizar_visibilidade("invalido") == "todos"
     assert calendario._parse_datetime_local("2099-01-01T10:00") is not None
+    assert calendario._parse_datetime_local("01/01/2099 10:00") == datetime(2099, 1, 1, 10, 0)
+    assert calendario._parse_datetime_local("06/15/2099 10:00") == datetime(2099, 6, 15, 10, 0)
+    assert calendario._parse_datetime_local("2099/01/01 10:00") == datetime(2099, 1, 1, 10, 0)
+    assert calendario._parse_datetime_local("2099-01-01T13:00:00Z") is not None
     assert calendario._parse_datetime_local("data errada") is None
 
 
@@ -118,6 +122,24 @@ def test_serializar_evento():
 def test_validar_evento_titulo_curto():
     erro = calendario._validar_dados_evento("Oi", "2099-01-01T10:00", None)
     assert erro is not None
+
+
+def test_validar_evento_aceita_data_brasileira():
+    erro = calendario._validar_dados_evento(
+        "Evento futuro",
+        "01/01/2099 10:00",
+        "01/01/2099 11:00",
+    )
+    assert erro is None
+
+
+def test_validar_evento_aceita_data_americana():
+    erro = calendario._validar_dados_evento(
+        "Future event",
+        "06/15/2099 10:00",
+        "06/15/2099 11:00",
+    )
+    assert erro is None
 
 
 def test_listar_eventos_coordenador(monkeypatch):

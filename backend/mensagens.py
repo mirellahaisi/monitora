@@ -83,6 +83,13 @@ def _expandir_destinatarios(cursor, fk_turma_id, fk_materia_id, papel_destino, r
             """, tuple(parametros_professores))
             ids.update(r["id"] for r in cursor.fetchall())
 
+    if papel_destino == "todos" and not fk_turma_id:
+        cursor.execute(base + """
+            WHERE u.ativo = 1
+              AND u.id != %s
+        """, (remetente_id,))
+        ids.update(r["id"] for r in cursor.fetchall())
+
     if papel_destino == "coordenador":
         cursor.execute(base + """
             WHERE LOWER(p.descricao) IN ('coordenador','admin','adm')

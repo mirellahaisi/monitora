@@ -2532,6 +2532,8 @@ body.dark .btn-dark-mode:hover {
   height: 44px; border: 1.5px solid rgba(147,215,223,0.4); border-radius: 10px;
   background: var(--bg); color: var(--mid); font: inherit; font-size: 0.92rem;
   font-weight: 500; padding: 0 14px; outline: none;
+  width: 100%; min-width: 0; box-sizing: border-box;
+  text-overflow: ellipsis;
   transition: border-color 0.2s, box-shadow 0.2s;
 }
 .cal-page .form-group textarea { height: 80px; padding: 10px 14px; resize: none; }
@@ -2542,7 +2544,8 @@ body.dark .btn-dark-mode:hover {
   box-shadow: 0 0 0 3px rgba(76,190,190,0.1);
   background: var(--white);
 }
-.cal-page .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.cal-page .form-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px; }
+.cal-page .form-row > .form-group { min-width: 0; }
 
 .cal-page .color-row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
 .cal-page .color-swatch {
@@ -3699,6 +3702,11 @@ body.dark .btn-dark-mode:hover {
   background: var(--grad);
   -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
 }
+.index-page .hero-title .hero-nowrap {
+  display: inline-block;
+  white-space: nowrap;
+  font-size: 0.82em;
+}
 .index-page .hero-desc {
   font-size: 1.05rem; line-height: 1.7; color: var(--muted);
   max-width: 480px; margin-bottom: 40px; font-weight: 300;
@@ -3949,6 +3957,7 @@ body.dark .btn-dark-mode:hover {
   .index-page .nav-links { display: none; }
   .index-page .hero { padding: 100px 24px 60px; }
   .index-page .hero-inner { grid-template-columns: 1fr; gap: 40px; }
+  .index-page .hero-title .hero-nowrap { font-size: 0.78em; }
   .index-page .hero-visual { display: none; }
   .index-page .stats { padding: 40px 24px; }
   .index-page .stats-inner { grid-template-columns: 1fr; }
@@ -5437,6 +5446,9 @@ body.dark .btn-dark-mode:hover {
       transition: opacity 0.2s, transform 0.15s;
       display: flex; align-items: center; gap: 6px;
     }
+    .gestao-panel-body > .btn-gestao-add {
+      align-self: flex-start;
+    }
     .btn-gestao-add:hover { opacity: 0.9; transform: translateY(-1px); }
     .btn-gestao-add:disabled { opacity: 0.4; cursor: not-allowed; transform: none; }
 
@@ -5501,8 +5513,12 @@ body.dark .btn-dark-mode:hover {
     ══════════════════════════════════════ */
     .modal-form { display: flex; flex-direction: column; gap: 16px; }
 
-    .form-row { display: flex; gap: 14px; }
-    .form-group { display: flex; flex-direction: column; gap: 5px; flex: 1; }
+    .form-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 14px;
+    }
+    .form-group { display: flex; flex-direction: column; gap: 5px; flex: 1; min-width: 0; }
     .form-group label {
       font-size: 0.75rem; font-weight: 700; color: var(--muted);
       text-transform: uppercase; letter-spacing: 0.04em;
@@ -5512,7 +5528,9 @@ body.dark .btn-dark-mode:hover {
       height: 42px; border: 1.5px solid rgba(147,215,223,0.4);
       border-radius: 10px; background: var(--bg);
       color: var(--mid); font: inherit; font-size: 0.9rem;
+      width: 100%; min-width: 0; box-sizing: border-box;
       padding: 0 14px; outline: none;
+      text-overflow: ellipsis;
       transition: border-color 0.2s, box-shadow 0.2s;
     }
     .form-group input:focus,
@@ -7466,6 +7484,41 @@ body.sidebar-collapsed .logout-button svg {
   overflow: hidden !important;
   text-overflow: ellipsis !important;
   white-space: nowrap !important;
+}
+
+@media (max-width: 480px) {
+  .index-page .hero-title .hero-nowrap { font-size: 0.68em; }
+}
+
+.sidebar-menu {
+  flex: 1 1 auto !important;
+  min-height: 0 !important;
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+  scrollbar-width: none !important;
+}
+
+.sidebar-menu::-webkit-scrollbar {
+  display: none !important;
+}
+
+.sidebar-link,
+.logout-button {
+  min-height: 40px;
+}
+
+.sidebar-label {
+  min-width: 0;
+  line-height: 1.24;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 800px) {
+  .inicio-body .sidebar-menu {
+    flex: 0 1 auto !important;
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+  }
 }
 
 .msg-page .searchable-select {

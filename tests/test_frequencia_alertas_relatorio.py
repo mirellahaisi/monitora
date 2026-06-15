@@ -80,6 +80,7 @@ def test_relatorio_frequencia_txt(monkeypatch):
     assert resposta.status_code == 200
     assert "RELATÓRIO DE FREQUÊNCIA" in texto
     assert "Aluno Teste" in texto
+    assert "80%" in texto
     assert resposta.mimetype == "text/plain"
 
 
@@ -150,6 +151,7 @@ def test_alertas_professor_com_alertas(monkeypatch):
 
     assert resposta.status_code == 200
     assert len(dados["alertas"]) == 1
+    assert dados["alertas"][0]["percentual"] == 25
     assert dados["alertas"][0]["nome"] == "Aluno Baixa Frequência"
 
 
@@ -216,4 +218,5 @@ def test_alertas_coordenador_com_alertas(monkeypatch):
 
     assert resposta.status_code == 200
     assert len(dados["alertas"]) >= 1
+    assert dados["alertas"][0]["percentual"] == 20
     assert dados["alertas"][0]["nome"] == "Aluno Crítico"

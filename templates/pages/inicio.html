@@ -405,8 +405,8 @@
   // ══════════════════════════════════════════════
   //  HELPERS DE DATA
   // ══════════════════════════════════════════════
-  const DIAS_PT = ["Dom","Seg","Ter","Qua","Qui","Sex","Sáb"];
-  const nomeDiaSemana = idx => window.MonitoraI18n?.weekdayNames?.("short")?.[idx] || DIAS_PT[idx];
+  const DIAS_UTEIS_PT = ["Seg","Ter","Qua","Qui","Sex"];
+  const nomeDiaSemana = idx => window.MonitoraI18n?.weekdayNames?.("short")?.[idx] || DIAS_UTEIS_PT[idx];
 
   function semanaAtual() {
     const hoje=new Date(), dow=hoje.getDay();
@@ -414,6 +414,12 @@
     return Array.from({length:5},(_,i)=>{ const d=new Date(seg); d.setDate(seg.getDate()+i); return d; });
   }
   function toLocalStr(d){ return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`; }
+  function urlAgendaSemana() {
+    const dias = semanaAtual();
+    const fim = new Date(dias[4]);
+    fim.setDate(fim.getDate() + 1);
+    return `/api/calendario?inicio=${toLocalStr(dias[0])}&fim=${toLocalStr(fim)}`;
+  }
   function parseEvDate(s){ if(!s)return null; return s.length===10?new Date(s+"T00:00:00"):new Date(s); }
 
   function ordenarRecentes(lista) {
@@ -466,7 +472,7 @@
       const evsHtml=evs.length
         ? evs.map(ev=>{ const dt=parseEvDate(ev.data_inicio); const hora=dt?(window.MonitoraI18n?.formatTime?.(dt) || dt.toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"})):""; const cor=ev.cor||"#0ea5e9"; return `<div class="dv-ev" style="border-left-color:${cor}"><div class="dv-ev-t" data-i18n-dynamic>${ev.titulo}</div>${hora?`<div class="dv-ev-h">${hora}</div>`:""}</div>`; }).join("")
         : `<div class="dv-ag-empty">—</div>`;
-      return `<div class="dv-day${isHoje?" today":""}"><div class="dv-dayname">${nomeDiaSemana(i+1)}</div><div class="dv-daynum">${window.MonitoraI18n?.formatDate?.(d, { day:"2-digit", month:"2-digit" }) || `${d.getDate()}/${String(d.getMonth()+1).padStart(2,"0")}`}</div>${evsHtml}</div>`;
+      return `<div class="dv-day${isHoje?" today":""}"><div class="dv-dayname">${nomeDiaSemana(i)}</div><div class="dv-daynum">${window.MonitoraI18n?.formatDate?.(d, { day:"2-digit", month:"2-digit" }) || `${d.getDate()}/${String(d.getMonth()+1).padStart(2,"0")}`}</div>${evsHtml}</div>`;
     }).join("");
   }
 
@@ -629,7 +635,7 @@
       }
     } catch(e){ const el=document.getElementById("alunoFreqStatus");if(el)el.textContent=t("Sem dados"); }
 
-    try { const ev=await apiFetch("/api/calendario"); renderAgenda(ev.eventos||[],"alunoAgenda"); }
+    try { const ev=await apiFetch(urlAgendaSemana()); renderAgenda(ev.eventos||[],"alunoAgenda"); }
     catch(e){ renderAgenda([],"alunoAgenda"); }
 
     try { const msgs=await apiFetch("/api/mensagens/recebidos"); renderMensagens(msgs.mensagens||[],"alunoMensagens",3); }
@@ -732,7 +738,7 @@
       }
     } catch(e){ const el=document.getElementById("profAlertas");if(el)el.innerHTML=`<div class="dv-empty"><i class="ph ph-check-circle"></i>${t("Sem dados.")}</div>`; }
 
-    try { const ev=await apiFetch("/api/calendario"); renderAgenda(ev.eventos||[],"profAgenda"); }
+    try { const ev=await apiFetch(urlAgendaSemana()); renderAgenda(ev.eventos||[],"profAgenda"); }
     catch(e){ renderAgenda([],"profAgenda"); }
 
     try { const msgs=await apiFetch("/api/mensagens/recebidos"); renderMensagens(msgs.mensagens||[],"profMensagens",2); }
@@ -889,7 +895,7 @@
 
     // Agenda semanal
     try {
-      const ev=await apiFetch("/api/calendario");
+      const ev=await apiFetch(urlAgendaSemana());
       renderAgenda(ev.eventos||[],"coordAgenda");
     } catch(e){ renderAgenda([],"coordAgenda"); }
   }

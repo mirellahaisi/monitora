@@ -44,7 +44,7 @@
         <div class="hero-inner">
             <div class="hero-text">
                 <div class="hero-tag">Sistema Acadêmico</div>
-                <h1 class="hero-title">
+                <h1 class="hero-title" id="heroTitle" data-i18n-ignore>
                     Monitore o<br>
                     desempenho<br>
                     <em>acadêmico</em><br>
@@ -266,6 +266,22 @@
     </footer>
 
     <script src="/static/js/i18n.js"></script>
+    <script>
+        function renderHeroTitle() {
+            const el = document.getElementById("heroTitle");
+            if (!el) return;
+            const lang = window.MonitoraI18n?.getLanguage?.() || "pt";
+            const titles = {
+                pt: "Monitore o<br>desempenho<br><em>acadêmico</em><br>com precisão",
+                en: "Monitor<br><em class=\"hero-nowrap\">academic performaces</em><br>with precision",
+                es: "Monitorea el<br>rendimiento<br><em>académico</em><br>con precisión"
+            };
+            el.innerHTML = titles[lang] || titles.pt;
+        }
+
+        renderHeroTitle();
+        document.addEventListener("monitora:languagechange", renderHeroTitle);
+    </script>
     <script src="/static/js/darkmode.js"></script>
 </body>
 
