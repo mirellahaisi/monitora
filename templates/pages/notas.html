@@ -278,7 +278,7 @@
             document.getElementById("tituloNotas").textContent    = t("Minhas Notas");
             document.getElementById("subtituloNotas").textContent = t("Suas notas e médias por matéria");
             document.getElementById("secaoProfessor").style.display   = "none";
-            document.getElementById("secaoAluno").style.display       = "block";
+            document.getElementById("secaoAluno").style.display       = "flex";
             document.getElementById("secaoCoordenador").style.display = "none";
             await carregarMinhasNotas();
           } else if (isCoordenador(usuario.papel)) {
@@ -286,7 +286,7 @@
             document.getElementById("subtituloNotas").textContent = t("Selecione curso, professor, turma e matéria para visualizar as notas");
             document.getElementById("secaoProfessor").style.display   = "none";
             document.getElementById("secaoAluno").style.display       = "none";
-            document.getElementById("secaoCoordenador").style.display = "block";
+            document.getElementById("secaoCoordenador").style.display = "flex";
             await coordCarregarCursos();
           } else {
             document.getElementById("secaoCoordenador").style.display = "none";

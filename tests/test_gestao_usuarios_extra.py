@@ -470,7 +470,7 @@ def test_deletar_usuario_sem_permissao_coordenador(monkeypatch):
 def test_deletar_usuario_nao_encontrado(monkeypatch):
     autenticar_admin(monkeypatch)
 
-    cursor = CursorFake(rowcount=0)
+    cursor = CursorFake(fetchone_results=[None], rowcount=0)
     monkeypatch.setattr(gu, "criar_conexao", lambda: ConexaoFake(cursor))
 
     cliente = app.test_client()
@@ -485,7 +485,7 @@ def test_deletar_usuario_nao_encontrado(monkeypatch):
 def test_deletar_usuario_sucesso(monkeypatch):
     autenticar_admin(monkeypatch)
 
-    cursor = CursorFake(rowcount=1)
+    cursor = CursorFake(fetchone_results=[{"id": 1}], rowcount=0)
     monkeypatch.setattr(gu, "criar_conexao", lambda: ConexaoFake(cursor))
 
     cliente = app.test_client()
@@ -495,3 +495,4 @@ def test_deletar_usuario_sucesso(monkeypatch):
     )
 
     assert resposta.status_code == 200
+    assert cursor.executed[-1][0] == "CALL sp_desativar_usuario(%s)"
