@@ -712,13 +712,17 @@ def deletar_usuario(usuario_logado, id):
 
     try:
         conexao = criar_conexao()
-        cursor = conexao.cursor()
+        cursor = conexao.cursor(dictionary=True)
+
+        cursor.execute(
+            "SELECT id FROM usuario WHERE id = %s AND ativo = 1 LIMIT 1",
+            (id,)
+        )
+        if not cursor.fetchone():
+            return jsonify({"message": "Usuário não encontrado."}), 404
 
         cursor.execute("CALL sp_desativar_usuario(%s)", (id,))
         conexao.commit()
-
-        if cursor.rowcount == 0:
-            return jsonify({"message": "Usuário não encontrado."}), 404
 
         return jsonify({"message": "Usuário removido com sucesso."}), 200
 

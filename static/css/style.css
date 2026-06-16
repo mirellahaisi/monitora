@@ -3792,7 +3792,12 @@ body.dark .btn-dark-mode:hover {
 }
 
 /* ── STATS ── */
-.index-page .stats { background: var(--dark); padding: 60px; }
+.index-page .stats {
+  background: var(--bg);
+  padding: 60px;
+  border-top: 1px solid rgba(76,190,190,0.12);
+  border-bottom: 1px solid rgba(76,190,190,0.12);
+}
 .index-page .stats-inner {
   max-width: 1200px; margin: 0 auto;
   display: grid; grid-template-columns: repeat(3,1fr); gap: 2px;
@@ -3800,7 +3805,7 @@ body.dark .btn-dark-mode:hover {
 .index-page .stat-item { text-align: center; padding: 40px 20px; position: relative; }
 .index-page .stat-item + .stat-item::before {
   content: ""; position: absolute; left: 0; top: 20%; bottom: 20%;
-  width: 1px; background: rgba(255,255,255,0.08);
+  width: 1px; background: rgba(76,190,190,0.16);
 }
 .index-page .stat-number {
   font-family: "Sora", sans-serif; font-size: 3rem; font-weight: 800;
@@ -3809,7 +3814,7 @@ body.dark .btn-dark-mode:hover {
   line-height: 1; margin-bottom: 8px;
 }
 .index-page .stat-label {
-  color: rgba(255,255,255,0.5); font-size: 0.88rem;
+  color: var(--muted); font-size: 0.88rem;
   font-weight: 400; letter-spacing: 0.02em;
 }
 
@@ -3902,8 +3907,9 @@ body.dark .btn-dark-mode:hover {
 
 /* ── CTA FINAL ── */
 .index-page .cta-section {
-  padding: 100px 60px; background: var(--dark);
+  padding: 100px 60px; background: var(--bg);
   text-align: center; position: relative; overflow: hidden;
+  border-top: 1px solid rgba(76,190,190,0.12);
 }
 .index-page .cta-section::before {
   content: ""; position: absolute; top: -200px; left: 50%;
@@ -3915,10 +3921,10 @@ body.dark .btn-dark-mode:hover {
 .index-page .cta-title {
   font-family: "Sora", sans-serif;
   font-size: clamp(1.8rem, 3.5vw, 3rem); font-weight: 800;
-  color: #fff; letter-spacing: -0.02em; margin-bottom: 16px; position: relative;
+  color: var(--dark); letter-spacing: -0.02em; margin-bottom: 16px; position: relative;
 }
 .index-page .cta-desc {
-  color: rgba(255,255,255,0.45); font-size: 1rem;
+  color: var(--muted); font-size: 1rem;
   margin-bottom: 40px; font-weight: 300; position: relative;
 }
 .index-page .cta-btn {
@@ -3935,15 +3941,16 @@ body.dark .btn-dark-mode:hover {
 
 /* ── FOOTER ── */
 .index-page footer {
-  background: #0f2530; padding: 28px 60px;
+  background: #ffffff; padding: 28px 60px;
   display: flex; align-items: center; justify-content: space-between;
+  border-top: 1px solid rgba(76,190,190,0.12);
 }
 .index-page .footer-brand {
   font-family: "Sora", sans-serif; font-weight: 700;
-  color: rgba(255,255,255,0.35); font-size: 0.88rem;
+  color: var(--mid); font-size: 0.88rem;
 }
 .index-page .footer-brand span { color: var(--teal); }
-.index-page .footer-copy { font-size: 0.8rem; color: rgba(255,255,255,0.2); }
+.index-page .footer-copy { font-size: 0.8rem; color: var(--muted); }
 
 /* ── ANIMAÇÕES ── */
 @keyframes fadeUp {
@@ -5193,15 +5200,15 @@ body.dark .btn-dark-mode:hover {
     .turma-card-stats {
       display: flex; gap: 12px;
     }
-    .stat-item {
+    .turma-card-stats .stat-item {
       flex: 1; background: var(--bg); border-radius: 10px;
       padding: 10px 12px; display: flex; flex-direction: column; gap: 2px;
     }
-    .stat-valor {
+    .turma-card-stats .stat-valor {
       font-family: "Sora", sans-serif;
       font-size: 1.3rem; font-weight: 800; color: var(--dark);
     }
-    .stat-label {
+    .turma-card-stats .stat-label {
       font-size: 0.72rem; color: var(--muted); font-weight: 500;
     }
 
@@ -8168,4 +8175,19 @@ body.inicio-body:not(.notas-page):not(.freq-page):not(.cal-page):not(.gestao-pag
 .more-events:hover {
   background: rgba(0,0,0,0.05);
 }
+}
+
+@media (min-width: 801px) {
+  .notas-page #secaoAluno {
+    flex: 0 0 auto !important;
+    min-height: auto !important;
+    overflow: visible !important;
+  }
+
+  .notas-page .aluno-materias-grid {
+    flex: 0 0 auto !important;
+    min-height: auto !important;
+    overflow: visible !important;
+    padding-bottom: 24px;
+  }
 }
